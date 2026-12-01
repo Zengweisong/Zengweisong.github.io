@@ -38,9 +38,16 @@
   <title>标签 - 读书笔记 - 曾伟松的个人空间</title>
 
   <style>
+  a[data-site-navigation-pending] {
+    text-decoration: underline;
+    text-decoration-color: #ceb0fb;
+    text-underline-offset: .22em;
+  }
   .site-navigation-status {
     position: fixed;
-    inset: 0 0 auto;
+    display: grid;
+    justify-items: center;
+    inset: auto 0 calc(22px + env(safe-area-inset-bottom));
     z-index: 2147483647;
     width: auto;
     margin: 0;
@@ -50,55 +57,68 @@
     background: transparent;
     pointer-events: none;
   }
+  .site-navigation-status[hidden] { display: none; }
   .site-navigation-status::backdrop { background: transparent; pointer-events: none; }
-  .site-navigation-status.is-pending::before {
-    content: '';
-    display: block;
-    height: 2px;
-    width: 100%;
-    background: linear-gradient(90deg, #9275dd, #e8d6ff 68%, #b48ded);
-    box-shadow: 0 0 12px #ba94ff;
-    transform-origin: left;
-    transform: scaleX(.7);
-    animation: site-navigation-line 1.5s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .site-navigation-label:not(:empty) {
-    position: fixed;
-    left: 50%;
-    bottom: max(22px, env(safe-area-inset-bottom));
-    translate: -50% 0;
-    padding: 8px 15px;
-    border: 1px solid #c8aaff55;
+  .site-navigation-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #c8aaff42;
     border-radius: 999px;
-    background: #21182d;
-    color: #f5ecff;
-    box-shadow: 0 8px 28px #0d0b1366;
-    font: 13px/1.5 system-ui, sans-serif;
-    text-align: center;
-    width: max-content;
+    background: #211a2b;
+    color: #eee6f8;
+    box-shadow: 0 8px 28px #0d0b1377;
+    font: 13px/1.4 system-ui, sans-serif;
     max-width: calc(100% - 32px);
   }
-  @keyframes site-navigation-line {
-    from { transform: scaleX(.07); }
-    to { transform: scaleX(.7); }
+  .site-navigation-light {
+    position: relative;
+    flex: 0 0 24px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #b997e747;
+  }
+  .site-navigation-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #b69af3 32%, #f3e7ff 54%, transparent 88%);
+  }
+  .site-navigation-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   @media (prefers-reduced-motion: no-preference) {
+    .site-navigation-status.can-animate .site-navigation-pill { animation: site-navigation-appear 160ms cubic-bezier(.16, 1, .3, 1) both; }
+    .site-navigation-status.can-animate .site-navigation-light::before { animation: site-navigation-sweep 1.15s linear infinite; }
+    @keyframes site-navigation-appear {
+      from { opacity: .3; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes site-navigation-sweep {
+      from { transform: translateX(-85%); }
+      to { transform: translateX(85%); }
+    }
     @view-transition { navigation: auto; }
     ::view-transition { pointer-events: none; }
-    ::view-transition-group(root) { animation-duration: 240ms; }
-    ::view-transition-old(root) { animation: site-page-exit 150ms ease-out both; }
-    ::view-transition-new(root) { animation: site-page-enter 240ms cubic-bezier(.16, 1, .3, 1) both; }
-    @keyframes site-page-exit { to { opacity: .3; } }
+    ::view-transition-group(root) { animation-duration: 190ms; }
+    ::view-transition-old(root) { animation: site-page-exit 140ms ease-out both; }
+    ::view-transition-new(root) { animation: site-page-enter 190ms cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes site-page-exit { to { opacity: .45; } }
     @keyframes site-page-enter {
-      from { opacity: .55; transform: translateY(5px); }
+      from { opacity: .7; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .site-navigation-status.is-pending::before { animation: none; }
-  }
 </style>
-<script src="/js/site-navigation.js?v=d55ae8510e" defer></script>
+<script src="/js/site-navigation.js?v=dbd9f40a8d" defer></script>
 
   <link  rel="stylesheet" href="/vendor/bootstrap-4.6.1/css/bootstrap.min.css" />
 

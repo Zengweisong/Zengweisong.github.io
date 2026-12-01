@@ -2,26 +2,39 @@
   'use strict';
 
   const indicator = document.createElement('div');
+  const pill = document.createElement('span');
+  const light = document.createElement('span');
   const label = document.createElement('span');
+  const announcement = document.createElement('span');
   indicator.className = 'site-navigation-status';
-  indicator.setAttribute('role', 'status');
+  indicator.hidden = true;
+  indicator.setAttribute('aria-hidden', 'true');
   const supportsPopover = typeof indicator.showPopover === 'function';
   if (supportsPopover) indicator.popover = 'manual';
-  label.className = 'site-navigation-label';
-  indicator.append(label);
-  document.body.append(indicator);
+  pill.className = 'site-navigation-pill';
+  light.className = 'site-navigation-light';
+  announcement.className = 'site-navigation-announcement';
+  announcement.setAttribute('role', 'status');
+  pill.append(light, label);
+  indicator.append(pill);
+  document.body.append(indicator, announcement);
 
-  let waitingTimer, slowTimer, dismissTimer;
-  let keyboardNavigation = false;
+  let pending;
+
+  function message(text) {
+    label.textContent = text;
+    announcement.textContent = text;
+  }
 
   function reset() {
-    clearTimeout(waitingTimer);
-    clearTimeout(slowTimer);
-    clearTimeout(dismissTimer);
-    indicator.classList.remove('is-pending');
-    label.textContent = '';
+    if (!pending) return;
+    clearTimeout(pending.showTimer);
+    clearTimeout(pending.slowTimer);
+    pending.link.removeAttribute('data-site-navigation-pending');
+    pending = undefined;
     if (supportsPopover && indicator.matches(':popover-open')) indicator.hidePopover();
-    keyboardNavigation = false;
+    indicator.hidden = true;
+    message('');
   }
 
   window.addEventListener('click', (event) => {
@@ -36,20 +49,34 @@
     if (destination.pathname === location.pathname && destination.search === location.search) return;
 
     reset();
-    keyboardNavigation = event.detail === 0;
-    if (!keyboardNavigation) indicator.classList.add('is-pending');
-    if (supportsPopover) indicator.showPopover();
-    waitingTimer = setTimeout(() => { label.textContent = '正在打开页面…'; }, 700);
-    slowTimer = setTimeout(() => { label.textContent = '加载较慢，可以继续浏览当前页面'; }, 4500);
-    dismissTimer = setTimeout(reset, 15000);
+    const keyboard = event.detail === 0;
+    const request = { link, keyboard, destination: destination.href };
+    pending = request;
+    link.setAttribute('data-site-navigation-pending', '');
+
+    request.showTimer = setTimeout(() => {
+      if (event.defaultPrevented) return reset();
+      indicator.classList.toggle('can-animate', !keyboard);
+      indicator.hidden = false;
+      if (supportsPopover) indicator.showPopover();
+      message('正在打开页面');
+    }, 200);
+    request.slowTimer = setTimeout(() => {
+      request.slow = true;
+      message('连接较慢，仍在加载');
+    }, 4500);
   });
 
+  window.navigation?.addEventListener('navigate', (event) => {
+    const request = pending;
+    if (!request || request.destination !== event.destination.url) return;
+    event.signal.addEventListener('abort', () => { if (pending === request) reset(); }, { once: true });
+  });
   window.addEventListener('pageswap', (event) => {
-    if (keyboardNavigation) event.viewTransition?.skipTransition();
+    if (pending?.keyboard || pending?.slow) event.viewTransition?.skipTransition();
     reset();
   });
   window.addEventListener('pagehide', reset);
   window.addEventListener('pageshow', reset);
-  window.navigation?.addEventListener('navigateerror', reset);
   window.addEventListener('keydown', (event) => { if (event.key === 'Escape') reset(); });
 })();
