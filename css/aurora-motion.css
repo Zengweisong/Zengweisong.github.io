@@ -11,7 +11,6 @@ button{min-height:44px}
 .motion-tilt:focus-visible{outline:3px solid #7eb5ff;outline-offset:6px}
 .motion-heading{animation:heading-appear .85s cubic-bezier(.16,.8,.2,1) both}
 @keyframes heading-appear{from{opacity:0;translate:0 20px;filter:blur(7px)}to{opacity:1;translate:0 0;filter:blur(0)}}
-nav a.motion-current{color:inherit;text-shadow:0 0 15px #9bc6ff65}
 @media(hover:hover) and (pointer:fine){.book:hover{filter:brightness(1.09)}.button:hover{filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){.motion-ready .motion-reveal{opacity:1;translate:none;transition:none}.motion-heading{animation:none}.motion-tilt.motion-tracking{transform:none!important}.motion-progress{transition:none}}
 @media(prefers-contrast:more){.motion-tilt:after{display:none}.motion-progress{background:currentColor}}

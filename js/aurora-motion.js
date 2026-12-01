@@ -8,8 +8,6 @@
   let progress=document.createElement('div');progress.className='motion-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
   let scrollFrame=0;function read(){scrollFrame=0;const d=document.documentElement;progress.style.setProperty('--read',String(scrollY/Math.max(1,d.scrollHeight-innerHeight)))}
   addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(read)},{passive:true});addEventListener('resize',read);read();
-  const sections=[...document.querySelectorAll('section[id]')];const nav=[...document.querySelectorAll('nav a[href^="#"]')];
-  const wayfinding=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){nav.forEach(a=>{const selected=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('motion-current',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}})},{rootMargin:'-15% 0px -55% 0px'});sections.forEach(e=>wayfinding.observe(e));
   const tiltStates=[];
   cards.filter(el=>!el.classList.contains('writing-row')).forEach(el=>{
     const state={el,x:0,y:0,vx:0,vy:0,tx:0,ty:0,raf:0,last:0};tiltStates.push(state);el.classList.add('motion-tilt');
