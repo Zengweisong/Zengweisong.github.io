@@ -25,7 +25,9 @@
   function sample(b,f){
     const turbulence=((b.sinA*f.cosA+b.cosA*f.sinA)*82+
       (b.cosB*f.cosB+b.sinB*f.sinB)*31+b.offset)*b.envelope;
-    return {x:560+(b.u-.5)*980*(1-f.collapse),y:163+turbulence*(1-f.alignment)};
+    // Scale the whole wave to leave room for the stroke and glow at both SVG edges.
+    const displacement=turbulence*.7*(1-f.alignment);
+    return {x:560+(b.u-.5)*980*(1-f.collapse),y:163+displacement};
   }
   function point(u,row,time){
     return sample(basis(u,row),frame(time));
