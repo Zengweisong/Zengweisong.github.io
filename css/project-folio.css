@@ -83,7 +83,6 @@
   .folio-page .brandmark { width:25px; height:25px; border-radius:8px; }
   .folio-page .navspace nav { gap:1px; }
   .folio-page .navspace nav a { min-width:36px; padding:0 7px; font-size:11px; min-height:44px; }
-  .folio-page .navspace nav>a:first-child,.folio-page .navspace nav .github { display:none; }
   .project-folio,.folio-footer { width:calc(100% - 40px); }
   .folio-heading { padding-top:116px; padding-bottom:31px; }
   .folio-heading h1 { font-size:47px; margin-top:17px; line-height:1.2; }
