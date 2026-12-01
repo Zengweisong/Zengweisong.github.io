@@ -5,7 +5,6 @@
 .folio-eyebrow { display:flex; align-items:center; gap:8px; margin:0; font-size:9px; letter-spacing:.14em; color:#93859f; }
 .folio-eyebrow i { width:4px; height:4px; border-radius:50%; background:#b9a6db; box-shadow:0 0 9px #c2a5ff66; }
 .folio-heading h1 { margin:18px 0 0; font-size:68px; line-height:1.15; font-weight:500; letter-spacing:-.065em; }
-.folio-heading h1 span { color:#ba9fde; }
 .folio-edition { margin-bottom:8px; font-size:8px; letter-spacing:.1em; color:#74657e; }
 .folio-edition i { font-style:normal; margin:0 10px; color:#4c4058; }
 .folio-layout { display:grid; grid-template-columns:1.13fr 1fr; gap:68px; align-items:start; padding-top:20px; }
