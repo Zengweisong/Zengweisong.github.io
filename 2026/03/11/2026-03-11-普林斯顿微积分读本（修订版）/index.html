@@ -30,7 +30,7 @@
 <meta property="og:description" content="高亮划线3.3 何时不存在极限 f在x&#x3D;a处有一条垂直渐近线”说的是，[插图]和[插图],其中至少有一个极限是∞或-∞.   5.1 连续性 如果[插图]，函数f在点x&#x3D;a处连续。    介值定理：如果f在[a,b]上连续，并且f（a）&lt; 0且f（b）&gt; 0，那么在区间（a,b）上至少有一点c，使得f（c）&#x3D;0．代之以f（a）&gt;0且f（b）&lt;0">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-03-11T03:25:38.000Z">
-<meta property="article:modified_time" content="2026-11-30T09:38:59.559Z">
+<meta property="article:modified_time" content="2026-08-15T06:12:31.032Z">
 <meta property="article:author" content="曾伟松">
 <meta property="article:tag" content="读书笔记">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,70 @@
   
   <title>《普林斯顿微积分读本（修订版）》读书笔记 - 曾伟松的个人空间</title>
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+  <style>
+  .site-navigation-status {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2147483647;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .site-navigation-status::backdrop { background: transparent; pointer-events: none; }
+  .site-navigation-status.is-pending::before {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, #9275dd, #e8d6ff 68%, #b48ded);
+    box-shadow: 0 0 12px #ba94ff;
+    transform-origin: left;
+    transform: scaleX(.7);
+    animation: site-navigation-line 1.5s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .site-navigation-label:not(:empty) {
+    position: fixed;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    padding: 8px 15px;
+    border: 1px solid #c8aaff55;
+    border-radius: 999px;
+    background: #21182d;
+    color: #f5ecff;
+    box-shadow: 0 8px 28px #0d0b1366;
+    font: 13px/1.5 system-ui, sans-serif;
+    text-align: center;
+    width: max-content;
+    max-width: calc(100% - 32px);
+  }
+  @keyframes site-navigation-line {
+    from { transform: scaleX(.07); }
+    to { transform: scaleX(.7); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root) { animation-duration: 240ms; }
+    ::view-transition-old(root) { animation: site-page-exit 150ms ease-out both; }
+    ::view-transition-new(root) { animation: site-page-enter 240ms cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes site-page-exit { to { opacity: .3; } }
+    @keyframes site-page-enter {
+      from { opacity: .55; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-navigation-status.is-pending::before { animation: none; }
+  }
+</style>
+<script src="/js/site-navigation.js?v=d55ae8510e" defer></script>
+
+  <link  rel="stylesheet" href="/vendor/bootstrap-4.6.1/css/bootstrap.min.css" />
 
 
 
@@ -51,14 +114,13 @@
 
 
 
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
+<!-- Icon fonts can load independently of the document styles. -->
 
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css"></noscript>
 
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css"></noscript>
 
 
 <link  rel="stylesheet" href="/css/main.css" />
@@ -71,20 +133,20 @@
 
   
   
-    <link rel="stylesheet" href="/css/developer-portfolio.css?v=89151a0c8f">
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=f4ed7f707a">
   
-    <link rel="stylesheet" href="/css/aurora-theme.css?v=8c76385600">
+    <link rel="stylesheet" href="/css/aurora-theme.css?v=d4aff3a6c2">
   
-    <link rel="stylesheet" href="/css/aurora-pages.css?v=883be59caa">
+    <link rel="stylesheet" href="/css/aurora-pages.css?v=49b4bb1562">
   
-    <link rel="stylesheet" href="/css/aurora-mobile.css?v=976079b977">
+    <link rel="stylesheet" href="/css/aurora-mobile.css?v=9b348a39c4">
   
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"zengweisong.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":2,"color":"#c2a2e3","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"zengweisong.github.io","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -392,9 +454,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/03/11/2026-03-11-%E6%98%8E%E6%9C%9D%E9%82%A3%E4%BA%9B%E4%BA%8B%E5%84%BF%C2%B7%E5%85%A8%E9%9B%86%EF%BC%882021%E5%B9%B4-%E5%A2%9E%E8%A1%A5%E7%89%88%EF%BC%89/" title="《明朝那些事儿·全集（2021年 增补版）》读书笔记">
+                      <a href="/2026/03/11/2026-03-11-%E6%B5%81%E7%95%85%E7%9A%84Python/" title="《流畅的Python》读书笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">《明朝那些事儿·全集（2021年 增补版）》读书笔记</span>
+                        <span class="hidden-mobile">《流畅的Python》读书笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -402,8 +464,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/03/11/2026-03-11-%E6%9F%A5%E6%8B%89%E5%9B%BE%E6%96%AF%E7%89%B9%E6%8B%89%E5%A6%82%E6%98%AF%E8%AF%B4/" title="《查拉图斯特拉如是说》读书笔记">
-                        <span class="hidden-mobile">《查拉图斯特拉如是说》读书笔记</span>
+                      <a href="/2026/03/11/2026-03-11-%E5%B0%8F%E7%8B%97%E9%92%B1%E9%92%B1/" title="《小狗钱钱》读书笔记">
+                        <span class="hidden-mobile">《小狗钱钱》读书笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
@@ -527,20 +589,9 @@
 
   <!-- Scripts -->
   
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
 
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/vendor/jquery-3.6.4/jquery.min.js" ></script>
+<script  src="/vendor/bootstrap-4.6.1/js/bootstrap.min.js" ></script>
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
@@ -657,7 +708,7 @@
   
     <script src="/js/developer-portfolio.js?v=d0ebf27bbb"></script>
   
-    <script src="/js/aurora-pages.js?v=8edfbbdbc6"></script>
+    <script src="/js/aurora-pages.js?v=26ceae140f"></script>
   
 
 

@@ -16,7 +16,7 @@
     current=project.slug;
     const token=++selection;
     rows.forEach(candidate=>candidate.classList.toggle('is-current',candidate===row));
-    const image=row.querySelector('.folio-source').cloneNode();image.hidden=false;image.className='folio-preview';
+    const image=row.querySelector('.folio-source').cloneNode();image.hidden=false;image.className='folio-preview';image.src=image.dataset.src;
     try{await image.decode()}catch{return}
     if(token!==selection)return;
     portrait(image);display.replaceChildren(image);
