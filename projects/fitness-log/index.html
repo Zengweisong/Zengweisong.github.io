@@ -127,7 +127,7 @@
 
   
   
-    <link rel="stylesheet" href="/css/developer-portfolio.css?v=f4ed7f707a">
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=a6f1d28755">
   
     <link rel="stylesheet" href="/css/aurora-theme.css?v=d4aff3a6c2">
   
@@ -294,7 +294,7 @@
     <div class="project-detail__visual project-detail__visual--portrait" data-float-card>
 <div class="project-visual project-visual--coral project-visual--portrait" style="--project-media-ratio: 9 / 20">
   
-    <img src="/images/projects/fitness-log/runtime-01.png" srcset="/img/loading.gif" lazyload alt="健身记录 App 项目封面" loading="lazy" data-project-image>
+    <img src="/images/projects/fitness-log/runtime-01.png" alt="健身记录 App 项目封面" loading="lazy" data-project-image>
   
   <div class="project-placeholder project-placeholder--fallback" aria-hidden="true">
     <div class="project-placeholder__topbar">
@@ -344,7 +344,7 @@
         <p class="section-label">05 / PRODUCT</p><h2>运行界面</h2>
         
           <div class="screenshot-grid screenshot-grid--single">
-            <button class="screenshot-button screenshot-button--portrait" style="--project-media-ratio: 9 / 20" type="button" data-lightbox-image="/images/projects/fitness-log/runtime-01.png" data-lightbox-alt="健身记录 App 截图 1" data-pressable><img src="/images/projects/fitness-log/runtime-01.png" srcset="/img/loading.gif" lazyload alt="健身记录 App 截图 1" loading="lazy"></button>
+            <button class="screenshot-button screenshot-button--portrait" style="--project-media-ratio: 9 / 20" type="button" data-lightbox-image="/images/projects/fitness-log/runtime-01.png" data-lightbox-alt="健身记录 App 截图 1" data-pressable><img src="/images/projects/fitness-log/runtime-01.png" alt="健身记录 App 截图 1" loading="lazy"></button>
           </div>
         
       </section>
@@ -375,47 +375,37 @@
 
   
     <section class="related-projects" aria-labelledby="related-projects-title">
-      <div class="related-projects__heading"><div><p class="section-label">KEEP EXPLORING</p><h2 id="related-projects-title">继续看看</h2></div><a class="text-link" href="/projects/">全部项目 <span aria-hidden="true">→</span></a></div>
+      <div class="related-projects__heading"><h2 id="related-projects-title">相关项目</h2><a class="text-link" href="/projects/">全部项目 <span aria-hidden="true">→</span></a></div>
       <div class="related-project-grid">
-<article class="project-card " data-project-card data-groups="all web" data-float-card>
-  <a class="project-card__visual-link" href="/projects/progress/" aria-label="查看 拾序 · Progress 项目详情">
-<div class="aurora-project-mark"><img src="/images/logos/ai-knowledge-base.png" srcset="/img/loading.gif" lazyload alt="拾序 · Progress 概念标志" loading="lazy" width="1254" height="1254"></div>
-  </a>
-  <div class="project-card__body">
-    <div class="project-card__meta">
-      <span class="project-status project-status--已上线"><span></span>已上线</span>
-      <span class="project-type">01</span>
+<article class="related-project-card related-project-card--with-image">
+  
+    <div class="related-project-card__media">
+      <img src="/images/projects/progress/cover.png" alt="" loading="lazy" decoding="async" data-project-image>
     </div>
-    <h3><a href="/projects/progress/">拾序 · Progress</a></h3>
-    <p>将项目、任务与笔记放在同一个工作空间，支持 Markdown 编辑、全局搜索、本地备份与多端同步。</p>
-    <div class="tag-list" aria-label="技术栈">
-      <span>HTML / CSS</span><span>JavaScript</span><span>Node.js</span><span>SQLite</span>
-    </div>
-    <div class="project-card__links">
-      <a class="text-link" href="/projects/progress/">查看项目 <span aria-hidden="true">→</span></a>
-      <a class="text-link project-card__github" href="https://github.com/Zengweisong/progress" target="_blank" rel="noopener" aria-label="在 GitHub 查看 拾序 · Progress">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
+  
+  <div class="related-project-card__copy">
+    <p class="related-project-card__status">已上线</p>
+    <h3><a class="related-project-card__link" href="/projects/progress/">拾序 · Progress<span aria-hidden="true">→</span></a></h3>
+    <p class="related-project-card__description">将项目、任务与笔记放在同一个工作空间，支持 Markdown 编辑、全局搜索、本地备份与多端同步。</p>
+    
+      <a class="related-project-card__github" href="https://github.com/Zengweisong/progress" target="_blank" rel="noopener" aria-label="在 GitHub 查看 拾序 · Progress">GitHub <span aria-hidden="true">↗</span></a>
+    
   </div>
 </article>
 
-<article class="project-card " data-project-card data-groups="all desktop" data-float-card>
-  <a class="project-card__visual-link" href="/projects/conversation-board/" aria-label="查看 Codex 对话看板 项目详情">
-<div class="aurora-project-mark"><img src="/images/projects/conversation-board/icon.png" srcset="/img/loading.gif" lazyload alt="Codex 对话看板 概念标志" loading="lazy" width="1254" height="1254"></div>
-  </a>
-  <div class="project-card__body">
-    <div class="project-card__meta">
-      <span class="project-status project-status--已发布"><span></span>已发布</span>
-      <span class="project-type">02</span>
+<article class="related-project-card related-project-card--with-image">
+  
+    <div class="related-project-card__media">
+      <img src="/images/projects/conversation-board/cover.png" alt="" loading="lazy" decoding="async" data-project-image>
     </div>
-    <h3><a href="/projects/conversation-board/">Codex 对话看板</a></h3>
-    <p>一款 Windows 便携应用，把 Codex 对话中的代码改动、待办和提醒汇总到按项目组织的时间线。</p>
-    <div class="tag-list" aria-label="技术栈">
-      <span>React</span><span>TypeScript</span><span>Tauri</span><span>Rust</span><span>SQLite</span>
-    </div>
-    <div class="project-card__links">
-      <a class="text-link" href="/projects/conversation-board/">查看项目 <span aria-hidden="true">→</span></a>
-      <a class="text-link project-card__github" href="https://github.com/Zengweisong/conversation-board" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Codex 对话看板">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
+  
+  <div class="related-project-card__copy">
+    <p class="related-project-card__status">已发布</p>
+    <h3><a class="related-project-card__link" href="/projects/conversation-board/">Codex 对话看板<span aria-hidden="true">→</span></a></h3>
+    <p class="related-project-card__description">一款 Windows 便携应用，把 Codex 对话中的代码改动、待办和提醒汇总到按项目组织的时间线。</p>
+    
+      <a class="related-project-card__github" href="https://github.com/Zengweisong/conversation-board" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Codex 对话看板">GitHub <span aria-hidden="true">↗</span></a>
+    
   </div>
 </article>
 </div>

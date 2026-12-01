@@ -571,11 +571,60 @@ body {
 .next-step { padding: clamp(28px, 5vw, 48px); border-radius: 24px; background: var(--apple-text); }
 .next-step > span { color: color-mix(in srgb, var(--apple-bg) 45%, transparent); }
 .next-step p { max-width: 700px; margin: 0; color: var(--apple-bg); font-size: clamp(20px, 3vw, 29px); font-weight: 620; letter-spacing: -.025em; line-height: 1.5; }
-.related-projects { padding-top: 100px; }
-.related-projects__heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 32px; }
-.related-projects__heading h2 { margin: 9px 0 0; color: var(--apple-text); font-size: clamp(36px, 5vw, 54px); font-weight: 690; letter-spacing: -.05em; }
+.related-projects { padding-top: 64px; }
+.related-projects__heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 22px; }
+.related-projects__heading h2 { margin: 0; scroll-margin-top: 110px; color: var(--apple-text); font-size: clamp(28px, 4vw, 34px); font-weight: 500; letter-spacing: -.05em; }
 .related-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.related-project-grid .project-card p { min-height: 3.2em; }
+.related-project-card {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--apple-line);
+  border-radius: 18px;
+  background: var(--apple-elevated);
+  transition: border-color .18s ease-out;
+}
+.related-project-card--with-image { grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+.related-project-card:hover, .related-project-card:focus-within { border-color: var(--apple-blue); }
+.related-project-card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--apple-fill);
+}
+.related-project-card__media img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.related-project-card__media--contain img { width: 88%; height: 88%; object-fit: contain; }
+.related-project-card__copy { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.related-project-card__copy h3 { margin: 3px 0 5px; font-size: clamp(16px, 2.3vw, 21px); font-weight: 620; }
+.related-project-card__status { margin: 0; color: var(--apple-secondary); font-size: 12px; }
+.related-project-card__description { margin: 0; color: var(--apple-secondary); font-size: 13px; line-height: 1.6; }
+.related-project-card__link { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--apple-text); }
+.related-project-card__link::after { position: absolute; inset: 0; border-radius: 18px; content: ''; }
+.related-project-card__link span { flex: none; color: var(--apple-blue); }
+.related-project-card__github {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  margin-top: auto;
+  color: var(--apple-secondary);
+  font-size: 12px;
+}
+.related-project-card__github:hover { color: var(--apple-blue); }
+@media (max-width: 520px) {
+  .related-project-card--with-image { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+  .related-project-card__github { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-project-card { transition: none; }
+}
 
 /* Mindcare is presented as a standalone brand exhibition, not a portfolio case study. */
 body.layout-mindcare-exhibition {
@@ -747,7 +796,7 @@ body.portfolio-lightbox-open { overflow: hidden; }
   .project-detail__layout { grid-template-columns: 1fr; gap: 0; }
   .project-detail__aside { position: static; grid-row: auto; margin-top: 32px; }
   .project-detail__nav { display: none; }
-  .related-projects { padding-top: 82px; }
+  .related-projects { padding-top: 48px; }
   .vessel-hero { min-height: 700px; }
   .vessel-manifesto__grid { grid-template-columns: 1fr; gap: 44px; }
   .vessel-manifesto__grid > div { max-width: 620px; }
@@ -853,7 +902,6 @@ body.portfolio-lightbox-open { overflow: hidden; }
   .product-architecture li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--apple-line); }
   .product-architecture li:last-child { border-bottom: 0; }
   .project-detail__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .related-projects__heading { align-items: start; flex-direction: column; }
   .vessel-exhibition { padding-top: 70px; }
   .vessel-exhibition__back { width: calc(100% - 28px); margin-bottom: 13px; }
   .vessel-exhibition__back span { display: none; }
