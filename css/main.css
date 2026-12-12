@@ -434,7 +434,7 @@ sup > a::before,
   .navbar .dropdown-collapse,
   .top-nav-collapse,
   .navbar-col-show {
-    background: rgba(245,245,247,0.72);
+    background: rgba(13,11,19,0.72);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
   }
@@ -443,7 +443,7 @@ sup > a::before,
   .navbar .dropdown-collapse,
   .top-nav-collapse,
   .navbar-col-show {
-    background: #f5f5f7;
+    background: #0d0b13;
   }
 }
 @media (max-width: 767px) {
@@ -856,7 +856,7 @@ i.iconfont {
   --link-hover-color: #0071e3;
   --link-hover-bg-color: #f8f9fa;
   --line-color: #e5e5ea;
-  --navbar-bg-color: #f5f5f7;
+  --navbar-bg-color: #0d0b13;
   --navbar-text-color: #1d1d1f;
   --subtitle-color: #fff;
   --scrollbar-color: #c4c6c9;

@@ -1,0 +1,686 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/logo.png">
+  <link rel="icon" href="/images/monogram.svg">
+  
+    <link rel="canonical" href="https://Zengweisong.github.io/reading/books/bec47d4e42710e57119f28a6/"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#0d0b13">
+  <meta name="author" content="曾伟松">
+  <meta name="keywords" content="AI 应用, 全栈开发, 独立开发, 项目作品集, 技术博客, 曾伟松">
+  
+    <meta name="description" content="微信读书 · 2026-12-121.1 大语言模型简介 大语言模型是基于大量数据进行预训练的超大型机器学习的深度训练模型。通常由上亿个参数的神经网络组成，参数通过自监督学习或半监督学习进行训练，能够理解人类的自然语言。  2.2 小试牛刀：开发一个AI文章生成工具 temperature也被称为模型温度，用于控制大语言模型生成文本时的创造性和多样性，其取值范围为0&#126;2的正数。较低的温度">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《LangChain与企业级LLM服务》读书笔记">
+<meta property="og:url" content="https://zengweisong.github.io/reading/books/bec47d4e42710e57119f28a6/index.html">
+<meta property="og:site_name" content="曾伟松的个人空间">
+<meta property="og:description" content="微信读书 · 2026-12-121.1 大语言模型简介 大语言模型是基于大量数据进行预训练的超大型机器学习的深度训练模型。通常由上亿个参数的神经网络组成，参数通过自监督学习或半监督学习进行训练，能够理解人类的自然语言。  2.2 小试牛刀：开发一个AI文章生成工具 temperature也被称为模型温度，用于控制大语言模型生成文本时的创造性和多样性，其取值范围为0&#126;2的正数。较低的温度">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T02:43:38.000Z">
+<meta property="article:modified_time" content="2026-12-12T02:45:24.233Z">
+<meta property="article:author" content="曾伟松">
+<meta property="article:tag" content="读书笔记">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>《LangChain与企业级LLM服务》读书笔记 - 曾伟松的个人空间</title>
+
+  <style>
+  a[data-site-navigation-pending] {
+    text-decoration: underline;
+    text-decoration-color: #ceb0fb;
+    text-underline-offset: .22em;
+  }
+  .site-navigation-status {
+    position: fixed;
+    display: grid;
+    justify-items: center;
+    inset: auto 0 calc(22px + env(safe-area-inset-bottom));
+    z-index: 2147483647;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .site-navigation-status[hidden] { display: none; }
+  .site-navigation-status::backdrop { background: transparent; pointer-events: none; }
+  .site-navigation-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #c8aaff42;
+    border-radius: 999px;
+    background: #211a2b;
+    color: #eee6f8;
+    box-shadow: 0 8px 28px #0d0b1377;
+    font: 13px/1.4 system-ui, sans-serif;
+    max-width: calc(100% - 32px);
+  }
+  .site-navigation-light {
+    position: relative;
+    flex: 0 0 24px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #b997e747;
+  }
+  .site-navigation-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #b69af3 32%, #f3e7ff 54%, transparent 88%);
+  }
+  .site-navigation-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-navigation-status.can-animate .site-navigation-pill { animation: site-navigation-appear 160ms cubic-bezier(.16, 1, .3, 1) both; }
+    .site-navigation-status.can-animate .site-navigation-light::before { animation: site-navigation-sweep 1.15s linear infinite; }
+    @keyframes site-navigation-appear {
+      from { opacity: .3; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes site-navigation-sweep {
+      from { transform: translateX(-85%); }
+      to { transform: translateX(85%); }
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root) { animation-duration: 190ms; }
+    ::view-transition-old(root) { animation: site-page-exit 140ms ease-out both; }
+    ::view-transition-new(root) { animation: site-page-enter 190ms cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes site-page-exit { to { opacity: .45; } }
+    @keyframes site-page-enter {
+      from { opacity: .7; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+<script src="/js/site-navigation.js?v=dbd9f40a8d" defer></script>
+
+  <link  rel="stylesheet" href="/vendor/bootstrap-4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- Icon fonts can load independently of the document styles. -->
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css"></noscript>
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css"></noscript>
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+
+
+
+  
+  
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=fe49a4d7b9">
+  
+    <link rel="stylesheet" href="/css/aurora-theme.css?v=a0b452f79d">
+  
+    <link rel="stylesheet" href="/css/aurora-pages.css?v=6d50a41810">
+  
+    <link rel="stylesheet" href="/css/aurora-mobile.css?v=a6e93fb0e0">
+  
+    <link rel="stylesheet" href="/css/journal-pages.css?v=ce392f450a">
+  
+    <link rel="stylesheet" href="/css/journal-nav.css?v=892ddb1e09">
+  
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zengweisong.github.io","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="layout-post">
+  
+
+  <header>
+    
+
+<a class="journal-skip" href="#main-content">跳到正文</a>
+<div class="journal-bar">
+  <div class="journal-nav">
+    <a class="brand" href="/"><img src="/images/monogram.svg" alt="" width="33" height="33" loading="eager">曾伟松</a>
+    <nav aria-label="主导航">
+      
+        <a href="/">首页</a>
+      
+        <a href="/projects/">项目</a>
+      
+        <a href="/blog/">文章</a>
+      
+        <a href="/reading/" aria-current="page">阅读</a>
+      
+        <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="journal-tools">
+      
+        <button type="button" id="open-search" aria-label="搜索文章和笔记" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+        </button>
+      
+      <a href="https://github.com/Zengweisong" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新窗口）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.1 1.16a10.79 10.79 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.63 1.56.24 2.72.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.64 5.3-5.16 5.58.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<dialog id="journal-search" aria-labelledby="search-title" data-index="/local-search.xml">
+  <form method="dialog"><label id="search-title" for="journal-query">搜索文章和笔记</label><button aria-label="关闭搜索">×</button></form>
+  <input type="search" id="journal-query" autofocus placeholder="输入书名、标题或正文关键词">
+  <p role="status"></p><div class="journal-results"></div>
+</dialog>
+<script defer src="/js/journal-search.js?v=9790478a80"></script>
+
+
+
+  </header>
+
+  <main id="main-content">
+    
+      
+
+<header class="article-heading">
+  <nav class="article-heading__back" aria-label="返回内容目录">
+    <a href="/reading/">← 阅读档案</a>
+    <a href="/reading/#notes">全部笔记</a>
+    
+  </nav>
+  <h1>《LangChain与企业级LLM服务》读书笔记</h1>
+  
+  <div class="article-heading__meta">
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-12 10:43" pubdate>
+          2026-12-12
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          12 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+</div>
+  
+</header>
+
+<div class="container-fluid nopadding-x">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="1-1-大语言模型简介"><a href="#1-1-大语言模型简介" class="headerlink" title="1.1 大语言模型简介"></a>1.1 大语言模型简介</h3><blockquote>
+<p>大语言模型是基于大量数据进行预训练的超大型机器学习的深度训练模型。通常由上亿个参数的神经网络组成，参数通过自监督学习或半监督学习进行训练，能够理解人类的自然语言。</p>
+</blockquote>
+<h3 id="2-2-小试牛刀：开发一个AI文章生成工具"><a href="#2-2-小试牛刀：开发一个AI文章生成工具" class="headerlink" title="2.2 小试牛刀：开发一个AI文章生成工具"></a>2.2 小试牛刀：开发一个AI文章生成工具</h3><blockquote>
+<p>temperature也被称为模型温度，用于控制大语言模型生成文本时的创造性和多样性，其取值范围为0&#126;2的正数。较低的温度倾向于选择高概率词语，从而生成更具确定性的输出；较高的温度则会引入更多的随机性，从而可能产生更具创造性和多样化的结果。</p>
+</blockquote>
+<blockquote>
+<p>由此可见，使用LangChain的顺序链具有以下好处：· 逻辑封装：顺序链可以将多个任务按顺序连接在一起，形成一个完整的逻辑流程，便于管理和维护。· 代码复用：顺序链可以将多个任务组合成可重复使用的模块，提高了代码的复用性和可维护性。· 简化调用：顺序链可以将多个任务组织在一起，简化了调用过程，使代码结构更加清晰。· 错误处理：顺序链可以更好地处理任务之间的依赖关系和错误，确保任务按顺序执行并处理异常情况。· 性能优化：顺序链通过优化任务的执行顺序，提高整体性能和效率。</p>
+</blockquote>
+<h3 id="2-3-LLM开发的工作原理和标准流程"><a href="#2-3-LLM开发的工作原理和标准流程" class="headerlink" title="2.3 LLM开发的工作原理和标准流程"></a>2.3 LLM开发的工作原理和标准流程</h3><blockquote>
+<p>若你开发的LLM应用有较大的访问流量且流量大小分布较为随机，那么AWS云服务中的Lambda会是一个不错的选择。</p>
+</blockquote>
+<h3 id="3-1-LangChain的核心概念"><a href="#3-1-LangChain的核心概念" class="headerlink" title="3.1 LangChain的核心概念"></a>3.1 LangChain的核心概念</h3><blockquote>
+<p>· langchain-core：此库定义了各类组件的抽象实现以及组合这些组件的通用方法，并对核心组件（如大语言模型(LLM)、向量存储器、检索器等）进行了接口规范化。框架保持了轻量级依赖的设计原则，不依赖任何第三方集成。</p>
+</blockquote>
+<blockquote>
+<p>· langchain：该库包含用于构建应用认知架构的链、代理和检索策略，均为核心功能，不依赖第三方集成。所有链、代理和检索策略均为通用设计，适用于各类集成环境。</p>
+</blockquote>
+<blockquote>
+<p>· langchain-community：该库包含由LangChain社区维护的第三方集成。许多合作伙伴提供的软件包被单独列出，涵盖了大语言模型(LLM)、向量存储、检索器等相关集成。为保持轻量级，所有依赖项均为可选。</p>
+</blockquote>
+<blockquote>
+<p>· langchain-graph：这是LangChain的官方扩展，旨在构建健壮且有状态的多角色应用程序。</p>
+</blockquote>
+<blockquote>
+<p>· langserve：这是一个将LangChain链部署为REST API的库，旨在帮助开发者快速搭建并运行完整的API服务。</p>
+</blockquote>
+<h3 id="3-2-输入和输出组件"><a href="#3-2-输入和输出组件" class="headerlink" title="3.2 输入和输出组件"></a>3.2 输入和输出组件</h3><blockquote>
+<p>使用中转服务有以下明显的好处：(1)网络要求更低：例如不需要外网能力即可使用OpenAI的接口能力。(2)稳定性：接口服务更加稳定，响应速度也比官方更快。(3)成本更低：中转服务通常部署在Azure云服务器上，提供的API调用成本也比OpenAI官方API更低。</p>
+</blockquote>
+<blockquote>
+<p>目前使用的中转服务由一个开源免费的项目提供。请在GitHub中搜索free&#95;chatgpt&#95;api。该项目作为公益免费项目，提供了免费的API key和稳定的中转服务。根据其声明，仅可用于学习、研究和科研测试等合法用途。</p>
+</blockquote>
+<h3 id="3-3-LCEL"><a href="#3-3-LCEL" class="headerlink" title="3.3 LCEL"></a>3.3 LCEL</h3><blockquote>
+<p>LCEL(LangChain Expression Language)是LangChain中一种用于构建链的声明式方法，能够简洁高效地组合复杂的链式结构。</p>
+</blockquote>
+<blockquote>
+<p>本质上，“&#124;”操作符将左侧组件的输出作为右侧组件的输入，从而实现链式操作。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="category-chain-item">读书笔记</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" class="category-chain-item">微信读书</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="print-no-link">#读书笔记</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>《LangChain与企业级LLM服务》读书笔记</div>
+      <div>https://zengweisong.github.io/reading/books/bec47d4e42710e57119f28a6/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>曾伟松</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/reading/books/b9b8001771e1f5db351a6931/" title="《Hello-Agents-V1.0.2-20260210》读书笔记">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">《Hello-Agents-V1.0.2-20260210》读书笔记</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/reading/books/c27ba94407d58ecf8e646229/" title="《README》读书笔记">
+                        <span class="hidden-mobile">《README》读书笔记</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+
+    
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="site-colophon">
+    <a class="site-colophon__name" href="/">曾伟松</a>
+    <nav aria-label="页脚导航">
+      <a href="/projects/">项目</a>
+      <a href="/reading/">阅读</a>
+      <a href="/blog/">文章</a>
+      <a href="/about/">关于</a>
+    </nav>
+  </div>
+  
+    <div class="footer-content">
+      <span>曾伟松 · 把复杂，变简单。</span>
+    </div>
+  
+  
+  
+  <a class="site-colophon__top" href="#" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+
+<script  src="/vendor/jquery-3.6.4/jquery.min.js" ></script>
+<script  src="/vendor/bootstrap-4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+
+
+
+  
+  
+    <script src="/js/developer-portfolio.js?v=d0ebf27bbb"></script>
+  
+    <script src="/js/aurora-pages.js?v=8edfbbdbc6"></script>
+  
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
+
+

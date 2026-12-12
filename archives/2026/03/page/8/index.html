@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
 
   <link rel="apple-touch-icon" sizes="76x76" href="/img/logo.png">
-  <link rel="icon" href="/img/logo.png">
+  <link rel="icon" href="/images/monogram.svg">
   
     <link rel="canonical" href="https://Zengweisong.github.io/archives/2026/03/page/8/"/>
   
@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#0d0b13">
   <meta name="author" content="曾伟松">
   <meta name="keywords" content="AI 应用, 全栈开发, 独立开发, 项目作品集, 技术博客, 曾伟松">
   
@@ -145,13 +145,17 @@
 
   
   
-    <link rel="stylesheet" href="/css/developer-portfolio.css?v=34f744ea27">
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=fe49a4d7b9">
   
-    <link rel="stylesheet" href="/css/aurora-theme.css?v=8c76385600">
+    <link rel="stylesheet" href="/css/aurora-theme.css?v=a0b452f79d">
   
-    <link rel="stylesheet" href="/css/aurora-pages.css?v=883be59caa">
+    <link rel="stylesheet" href="/css/aurora-pages.css?v=6d50a41810">
   
     <link rel="stylesheet" href="/css/aurora-mobile.css?v=a6e93fb0e0">
+  
+    <link rel="stylesheet" href="/css/journal-pages.css?v=ce392f450a">
+  
+    <link rel="stylesheet" href="/css/journal-nav.css?v=892ddb1e09">
   
 
 
@@ -180,108 +184,46 @@
   <header>
     
 
-<div class="header-inner" style="height: 0vh;">
-  <nav id="navbar" class="navbar fixed-top navbar-expand-lg navbar-dark scrolling-navbar portfolio-navbar" aria-label="主导航">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <span class="navbar-brand__mark" aria-hidden="true">Z</span>
-      <strong>曾伟松</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/projects/" target="_self" data-nav-path="/projects/">
-                
-                <span>项目</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/blog/" target="_self" data-nav-path="/blog/">
-                
-                <span>文章</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/reading/" target="_self" data-nav-path="/reading/">
-                
-                <span>阅读</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self" data-nav-path="/about/">
-                
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://github.com/Zengweisong" target="_blank" data-nav-path="https://github.com/Zengweisong">
-                
-                <span>GitHub</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-      </ul>
+<a class="journal-skip" href="#main-content">跳到正文</a>
+<div class="journal-bar">
+  <div class="journal-nav">
+    <a class="brand" href="/"><img src="/images/monogram.svg" alt="" width="33" height="33" loading="eager">曾伟松</a>
+    <nav aria-label="主导航">
+      
+        <a href="/">首页</a>
+      
+        <a href="/projects/">项目</a>
+      
+        <a href="/blog/">文章</a>
+      
+        <a href="/reading/">阅读</a>
+      
+        <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="journal-tools">
+      
+        <button type="button" id="open-search" aria-label="搜索文章和笔记" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+        </button>
+      
+      <a href="https://github.com/Zengweisong" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新窗口）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.1 1.16a10.79 10.79 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.63 1.56.24 2.72.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.64 5.3-5.16 5.58.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
     </div>
   </div>
-</nav>
-
 </div>
+
+<dialog id="journal-search" aria-labelledby="search-title" data-index="/local-search.xml">
+  <form method="dialog"><label id="search-title" for="journal-query">搜索文章和笔记</label><button aria-label="关闭搜索">×</button></form>
+  <input type="search" id="journal-query" autofocus placeholder="输入书名、标题或正文关键词">
+  <p role="status"></p><div class="journal-results"></div>
+</dialog>
+<script defer src="/js/journal-search.js?v=9790478a80"></script>
+
+
 
   </header>
 
-  <main>
+  <main id="main-content">
     
       <div class="container nopadding-x-md">
         <div id="board"
@@ -295,7 +237,7 @@
 <h1 class="aurora-archive-heading">归档</h1>
 <nav class="archive-wayfinding" aria-label="目录导航"><a href="/reading/">← 阅读档案</a><span>AN INDEX OF IDEAS</span><a href="/blog/">原创文章 ↗</a></nav>
 <div class="list-group archive-list">
-  <p class="h4">84 篇记录</p>
+  <p class="h4">180 篇记录</p>
   <hr>
   
   
@@ -306,12 +248,6 @@
     <a href="/2026/03/11/2026-03-11-%E4%B8%89%E4%BD%933%C2%B7%E6%AD%BB%E7%A5%9E%E6%B0%B8%E7%94%9F/" class="list-group-item list-group-item-action">
       <time>03-11</time>
       <div class="list-group-item-title">《三体3·死神永生》读书笔记</div>
-    </a>
-  
-    
-    <a href="/2026/03/11/2026-03-11-%E4%B9%B1%E4%B8%96%E4%BD%B3%E4%BA%BA%EF%BC%88%E5%A5%97%E8%A3%85%E4%B8%8A%E4%B8%8B%E5%86%8C%EF%BC%89%EF%BC%88%E8%AF%91%E6%96%87%E5%90%8D%E8%91%97%E7%B2%BE%E9%80%89%EF%BC%89/" class="list-group-item list-group-item-action">
-      <time>03-11</time>
-      <div class="list-group-item-title">《乱世佳人（套装上下册）（译文名著精选）》读书笔记</div>
     </a>
   
     
@@ -327,15 +263,21 @@
     </a>
   
     
-    <a href="/2026/03/11/2026-03-11-%E4%BA%BA%E7%94%9F%E7%9A%84%E6%99%BA%E6%85%A7/" class="list-group-item list-group-item-action">
+    <a href="/2026/03/11/2026-03-11-%E4%B9%B1%E4%B8%96%E4%BD%B3%E4%BA%BA%EF%BC%88%E5%A5%97%E8%A3%85%E4%B8%8A%E4%B8%8B%E5%86%8C%EF%BC%89%EF%BC%88%E8%AF%91%E6%96%87%E5%90%8D%E8%91%97%E7%B2%BE%E9%80%89%EF%BC%89/" class="list-group-item list-group-item-action">
       <time>03-11</time>
-      <div class="list-group-item-title">《人生的智慧》读书笔记</div>
+      <div class="list-group-item-title">《乱世佳人（套装上下册）（译文名著精选）》读书笔记</div>
     </a>
   
     
     <a href="/2026/03/11/2026-03-11-%E4%BA%BA%E7%B1%BB%E7%AE%80%E5%8F%B2%EF%BC%9A%E4%BB%8E%E5%8A%A8%E7%89%A9%E5%88%B0%E4%B8%8A%E5%B8%9D/" class="list-group-item list-group-item-action">
       <time>03-11</time>
       <div class="list-group-item-title">《人类简史：从动物到上帝》读书笔记</div>
+    </a>
+  
+    
+    <a href="/2026/03/11/2026-03-11-%E4%BA%BA%E7%94%9F%E7%9A%84%E6%99%BA%E6%85%A7/" class="list-group-item list-group-item-action">
+      <time>03-11</time>
+      <div class="list-group-item-title">《人生的智慧》读书笔记</div>
     </a>
   
     
@@ -387,29 +329,6 @@
       </a>
     
 
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
 
     
   </main>
@@ -455,8 +374,6 @@
 
 
 
-
-  <script  src="/js/local-search.js" ></script>
 
 
 

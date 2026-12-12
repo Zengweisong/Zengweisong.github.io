@@ -19,6 +19,7 @@
   let time=media.matches?model.duration:0,playing=!media.matches,completed=media.matches,inView=true,last=0,raf=0,previousStage='',strandsVisible=true;
   function draw(){
     const s=completed||media.matches?model.frame(time):model.loopFrame(time);let center='';
+    window.drawLightTrails?.(s);
     if(s.strands>0){
       paths.forEach((p,i)=>{const d=model.curve(bases[i].map(b=>model.sample(b,s)));
         p.setAttribute('d',d);p.style.opacity=String(weights[i]*s.strands);

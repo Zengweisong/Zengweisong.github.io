@@ -915,7 +915,7 @@ body.portfolio-lightbox-open { overflow: hidden; }
   .vessel-visit { padding: 9px 12px; font-size: 10px; }
   .vessel-hero__copy { right: 22px; bottom: 64px; left: 22px; }
   .vessel-hero__copy > p { margin-bottom: 17px; }
-  .vessel-hero__copy h1 { font-size: clamp(44px, 13.5vw, 59px); line-height: 1.02; }
+  .vessel-hero__copy h1 { font-size: clamp(32px, 11.6vw, 59px); line-height: 1.15; }
   .vessel-hero__copy > span { margin-top: 23px; font-size: 15px; line-height: 1.7; }
   .vessel-hero__index { right: 18px; bottom: 18px; }
   .vessel-manifesto, .vessel-care, .vessel-rooms { width: calc(100% - 28px); }

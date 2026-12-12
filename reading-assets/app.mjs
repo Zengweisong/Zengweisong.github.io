@@ -1,9 +1,14 @@
 import { icon, escapeHtml as esc, hydrateIcons } from './icons.mjs';
-import { modeLabels, secondsText, dateText, normalizeBook, normalizeShelf, normalizeStats, categoryDistribution, buildReadingMonth, buildReadingYear } from './reading-model.mjs';
+import { modeLabels as defaultLabels, secondsText, dateText, normalizeBook, normalizeShelf, normalizeStats, categoryDistribution, buildReadingMonth, buildReadingYear } from './reading-model.mjs';
 
+const modeLabels = { ...defaultLabels };
 const titles={overview:'阅读总览',library:'我的书架',notes:'读书笔记'};
-const main=document.querySelector('#main-content'),dialog=document.querySelector('dialog');
-let view=titles[location.hash.slice(1)]?location.hash.slice(1):'overview';
+const main=document.querySelector('#main-content'),dialog=document.querySelector('#detail-dialog');
+const viewFromHash = () => {
+  const key = location.hash.slice(1);
+  return Object.hasOwn(titles, key) ? key : 'overview';
+};
+let view = viewFromHash();
 let mode='monthly',live=true,busy=false,loadError='';
 let snapshot={dashboards:{},calendars:{}},posts=[],dashboard={stats:{},shelf:{books:[]},errors:{}};
 let search='',libraryFilter='all',librarySort='recent',libraryLayout='covers',libraryLimit=48,selectedDay='';
@@ -23,7 +28,14 @@ const shelf=()=>{const result=normalizeShelf(dashboard.shelf||{},dashboard.progr
 const stats=()=>normalizeStats(dashboard.stats,mode);
 const bookFor=id=>shelf().entries.find(book=>book.id===id)||stats()?.ranking.find(book=>book.id===id);
 const hrefLink=(book,label='打开阅读')=>book.deepLink?`<a class="primary-button" href="${esc(book.deepLink)}" target="_blank" rel="noopener noreferrer">${icon('book')}${label}</a>`:'';
-function navTo(next){if(!titles[next])return;view=next;search='';location.hash=next;render();window.scrollTo({top:0,behavior:'instant'});}
+function navTo(next, updateHash = true) {
+  if (!Object.hasOwn(titles, next)) return;
+  view = next;
+  search = '';
+  if (updateHash) location.hash = next;
+  render();
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
 
 function header(eyebrow,title,subtitle,controls=''){return `<section class="page-heading"><h1>${title}</h1>${controls?`<div class="heading-controls">${controls}</div>`:''}</section>`;}
 function periods(){return `<div class="segmented" aria-label="分析时间范围">${Object.entries(modeLabels).map(([key,label])=>`<button data-mode="${key}" class="${mode===key?'selected':''}" aria-pressed="${mode===key}">${label}</button>`).join('')}</div>`;}
@@ -88,14 +100,15 @@ function overview(){
   if(!snapshot.syncedAt)return pendingOverview();
   const s=stats(),items=shelf();
   const recent=[...items.entries].filter(book=>book.kind==='book'&&book.lastRead).sort((a,b)=>b.lastRead-a.lastRead).slice(0,4);
-  const heading=header('','每一页，<span>都算数</span>','',periods());
+  const asOf=new Date(snapshot.syncedAt).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'});
+  const heading=header('','每一页，<span>都算数</span>','',periods()) + '<p class="snapshot-date">统计截至 '+asOf+'（北京时间），周期以该日为准。</p>';
   if(!s)return `${heading}${placeholder('暂无阅读记录')}`;
   const readBooks=s.summary.find(item=>item.stat==='读过')?.counts;
   const periodNotes=s.summary.find(item=>item.stat==='笔记')?.counts;
   const compare=s.compare==null?'':`<span class="${s.compare>=0?'positive':''}">${s.compare>=0?'↗':'↘'} ${Math.abs(s.compare*100).toFixed(0)}%</span><span>较上期</span>`;
   const strongest=s.categories[0];
   const insight=strongest?`<article class="insight"><div class="insight-top">${icon('sparkles')}阅读偏好</div><h3>${esc(strongest.title)}</h3><p>${secondsText(strongest.seconds)}</p>${s.timeWord?`<div class="insight-fact">${icon('moon')}<strong>${esc(s.timeWord)}</strong></div>`:''}</article>`:'';
-  return `${heading}<section class="stats" aria-label="阅读统计">${stat(`${modeLabels[mode]}阅读与收听`,s.total==null?null:(s.total/3600).toFixed(1),'小时','clock',compare)}${stat('有效阅读',s.days,'天','calendar')}${countStat(`${modeLabels[mode]}读过`,readBooks||null,'book')}${countStat(`${modeLabels[mode]}笔记`,periodNotes||null,'pen')}</section>
+  return `${heading}<section class="stats" aria-label="阅读统计">${stat(`${modeLabels[mode]}阅读与收听`,s.total==null?null:(s.total/3600).toFixed(1),'小时','clock',compare)}${stat('有效阅读',s.days,'天','calendar')}${countStat(`${modeLabels[mode]}读过`,readBooks??null,'book')}${countStat(`${modeLabels[mode]}笔记`,periodNotes??null,'pen')}</section>
     ${heatmap()}
     <section class="middle-grid ${insight?'':'reading-wide-chart'}"><article class="panel"><div class="section-title"><h2>阅读的节奏</h2></div>${chartMarkup(s)}</article>${insight}</section>
     <section class="shelf-section"><div class="section-title"><h2>最近翻开的书</h2><button class="text-button" data-view="library">查看书架 ${icon('chevron')}</button></div><div class="shelf-grid">${recent.length?recent.map(bookCard).join(''):placeholder('暂无最近阅读')}</div></section>
@@ -153,7 +166,7 @@ function pendingOverview(){
   return `${header('YOUR READING, YOUR RHYTHM','每一页，<span>都算数</span>','读过的书，正在悄悄成为你的一部分。')}${message('暂无阅读统计')}<section class="stats" aria-label="阅读统计">${stat('公开书目',new Set(posts.map(post=>post.bookTitle)).size,'本','books','')}${stat('公开笔记',posts.length,'篇','pen','')}${stat('累计阅读与收听',null,'小时','clock','')}${stat('有效阅读',null,'天','calendar','')}</section><section class="shelf-section"><div class="section-title"><h2>书架上的几个坐标</h2><button class="text-button" data-view="library">查看书架 ${icon('chevron')}</button></div><div class="shelf-grid">${featured.map(bookCard).join('')||placeholder('暂时还没有公开书目。')}</div></section><section class="public-recent"><div class="section-title"><h2>最近整理的笔记</h2><button class="text-button" data-view="notes">全部 ${posts.length} 篇 ${icon('chevron')}</button></div><div class="public-notes">${posts.slice(0,3).map(post=>`<a class="public-note" href="${esc(post.path)}"><div><small>${esc(post.date)} · ${esc(post.topics.join(' / '))}</small><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p></div><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
 }
 function notesView(){
-  return `${header('THOUGHTS WORTH KEEPING','读过，也<span>想过</span>',`把 ${posts.length} 篇公开笔记，整理成可以再次进入的思考路径。`)}<div class="toolbar"><label class="search-field">${icon('search')}<input id="public-note-search" type="search" placeholder="搜索书名或主题" aria-label="搜索公开读书笔记" value="${esc(search)}"></label></div><div id="public-notes" class="public-notes">${noteResults()}</div>`;
+  return `${header('THOUGHTS WORTH KEEPING','读过，也<span>想过</span>',`共 ${posts.length} 篇公开读书笔记`)}<div class="toolbar"><label class="search-field">${icon('search')}<input id="public-note-search" type="search" placeholder="搜索书名或主题" aria-label="搜索公开读书笔记" value="${esc(search)}"></label></div><div id="public-notes" class="public-notes">${noteResults()}</div>`;
 }
 function noteResults(){
   const query=search.trim().toLocaleLowerCase();
@@ -214,7 +227,11 @@ document.addEventListener('keydown',event=>{
   const next=event.key==='Home'?0:event.key==='End'?cells.length-1:Math.min(cells.length-1,Math.max(0,index+step[event.key]));
   if(cells[next]){selectedDay=cells[next].dataset.day;renderCalendar();document.querySelector(`[data-day="${selectedDay}"]`)?.focus();}
 });
-window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(titles[next]&&next!==view)navTo(next);});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#main-content') return;
+  const next = viewFromHash();
+  if (next !== view) navTo(next, false);
+});
 document.querySelector('#dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 hydrateIcons();
@@ -223,6 +240,11 @@ try{
   if(!response.ok)throw new Error('暂时无法读取公开阅读记录，请稍后刷新。');
   const data=await response.json();snapshot=data.snapshot||snapshot;posts=data.posts||[];
   [calendarYear,calendarMonth]=currentCalendarPeriod();
+  if (snapshot.syncedAt) {
+    modeLabels.monthly = calendarMonth + ' 月';
+    modeLabels.annually = calendarYear + ' 年';
+    modeLabels.weekly = '当周';
+  }
   for(const [period,value]of Object.entries(snapshot.dashboards||{}))categoryCache.set(period,value.stats);
   for(const [key,value]of Object.entries(snapshot.calendars||{}))calendarCache.set(key,value);
   dashboard=snapshot.dashboards?.[mode]||emptyDashboard();

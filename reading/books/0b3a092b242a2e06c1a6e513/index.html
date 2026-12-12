@@ -1,0 +1,845 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/logo.png">
+  <link rel="icon" href="/images/monogram.svg">
+  
+    <link rel="canonical" href="https://Zengweisong.github.io/reading/books/0b3a092b242a2e06c1a6e513/"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#0d0b13">
+  <meta name="author" content="曾伟松">
+  <meta name="keywords" content="AI 应用, 全栈开发, 独立开发, 项目作品集, 技术博客, 曾伟松">
+  
+    <meta name="description" content="微信读书 · 2026-12-12译者序1：享受职业素养 （说“是”时）你对自己将会做某件事做了清晰的事实陈述，而且还明确说明了完成期限。那不是指别人，而是指你自己。你陈述的是自己会去执行的一项行动，而且，你不是“可能”去做，或是“可能做到”，而是“会”做到。  译者序2：负阴抱阳，知行合一 美的东西比丑的东西创建起来更廉价，也更快捷。构建、维护一个美的软件系统所花费的时间、金钱都要少于丑的系统。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《代码整洁之道：程序员的职业素养》读书笔记">
+<meta property="og:url" content="https://zengweisong.github.io/reading/books/0b3a092b242a2e06c1a6e513/index.html">
+<meta property="og:site_name" content="曾伟松的个人空间">
+<meta property="og:description" content="微信读书 · 2026-12-12译者序1：享受职业素养 （说“是”时）你对自己将会做某件事做了清晰的事实陈述，而且还明确说明了完成期限。那不是指别人，而是指你自己。你陈述的是自己会去执行的一项行动，而且，你不是“可能”去做，或是“可能做到”，而是“会”做到。  译者序2：负阴抱阳，知行合一 美的东西比丑的东西创建起来更廉价，也更快捷。构建、维护一个美的软件系统所花费的时间、金钱都要少于丑的系统。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T02:43:38.000Z">
+<meta property="article:modified_time" content="2026-12-12T02:45:24.230Z">
+<meta property="article:author" content="曾伟松">
+<meta property="article:tag" content="读书笔记">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>《代码整洁之道：程序员的职业素养》读书笔记 - 曾伟松的个人空间</title>
+
+  <style>
+  a[data-site-navigation-pending] {
+    text-decoration: underline;
+    text-decoration-color: #ceb0fb;
+    text-underline-offset: .22em;
+  }
+  .site-navigation-status {
+    position: fixed;
+    display: grid;
+    justify-items: center;
+    inset: auto 0 calc(22px + env(safe-area-inset-bottom));
+    z-index: 2147483647;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .site-navigation-status[hidden] { display: none; }
+  .site-navigation-status::backdrop { background: transparent; pointer-events: none; }
+  .site-navigation-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #c8aaff42;
+    border-radius: 999px;
+    background: #211a2b;
+    color: #eee6f8;
+    box-shadow: 0 8px 28px #0d0b1377;
+    font: 13px/1.4 system-ui, sans-serif;
+    max-width: calc(100% - 32px);
+  }
+  .site-navigation-light {
+    position: relative;
+    flex: 0 0 24px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #b997e747;
+  }
+  .site-navigation-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #b69af3 32%, #f3e7ff 54%, transparent 88%);
+  }
+  .site-navigation-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-navigation-status.can-animate .site-navigation-pill { animation: site-navigation-appear 160ms cubic-bezier(.16, 1, .3, 1) both; }
+    .site-navigation-status.can-animate .site-navigation-light::before { animation: site-navigation-sweep 1.15s linear infinite; }
+    @keyframes site-navigation-appear {
+      from { opacity: .3; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes site-navigation-sweep {
+      from { transform: translateX(-85%); }
+      to { transform: translateX(85%); }
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root) { animation-duration: 190ms; }
+    ::view-transition-old(root) { animation: site-page-exit 140ms ease-out both; }
+    ::view-transition-new(root) { animation: site-page-enter 190ms cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes site-page-exit { to { opacity: .45; } }
+    @keyframes site-page-enter {
+      from { opacity: .7; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+<script src="/js/site-navigation.js?v=dbd9f40a8d" defer></script>
+
+  <link  rel="stylesheet" href="/vendor/bootstrap-4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- Icon fonts can load independently of the document styles. -->
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css"></noscript>
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css"></noscript>
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+
+
+
+  
+  
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=fe49a4d7b9">
+  
+    <link rel="stylesheet" href="/css/aurora-theme.css?v=a0b452f79d">
+  
+    <link rel="stylesheet" href="/css/aurora-pages.css?v=6d50a41810">
+  
+    <link rel="stylesheet" href="/css/aurora-mobile.css?v=a6e93fb0e0">
+  
+    <link rel="stylesheet" href="/css/journal-pages.css?v=ce392f450a">
+  
+    <link rel="stylesheet" href="/css/journal-nav.css?v=892ddb1e09">
+  
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zengweisong.github.io","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="layout-post">
+  
+
+  <header>
+    
+
+<a class="journal-skip" href="#main-content">跳到正文</a>
+<div class="journal-bar">
+  <div class="journal-nav">
+    <a class="brand" href="/"><img src="/images/monogram.svg" alt="" width="33" height="33" loading="eager">曾伟松</a>
+    <nav aria-label="主导航">
+      
+        <a href="/">首页</a>
+      
+        <a href="/projects/">项目</a>
+      
+        <a href="/blog/">文章</a>
+      
+        <a href="/reading/" aria-current="page">阅读</a>
+      
+        <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="journal-tools">
+      
+        <button type="button" id="open-search" aria-label="搜索文章和笔记" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+        </button>
+      
+      <a href="https://github.com/Zengweisong" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新窗口）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.1 1.16a10.79 10.79 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.63 1.56.24 2.72.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.64 5.3-5.16 5.58.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<dialog id="journal-search" aria-labelledby="search-title" data-index="/local-search.xml">
+  <form method="dialog"><label id="search-title" for="journal-query">搜索文章和笔记</label><button aria-label="关闭搜索">×</button></form>
+  <input type="search" id="journal-query" autofocus placeholder="输入书名、标题或正文关键词">
+  <p role="status"></p><div class="journal-results"></div>
+</dialog>
+<script defer src="/js/journal-search.js?v=9790478a80"></script>
+
+
+
+  </header>
+
+  <main id="main-content">
+    
+      
+
+<header class="article-heading">
+  <nav class="article-heading__back" aria-label="返回内容目录">
+    <a href="/reading/">← 阅读档案</a>
+    <a href="/reading/#notes">全部笔记</a>
+    
+  </nav>
+  <h1>《代码整洁之道：程序员的职业素养》读书笔记</h1>
+  
+  <div class="article-heading__meta">
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-12 10:43" pubdate>
+          2026-12-12
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          5.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          45 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+</div>
+  
+</header>
+
+<div class="container-fluid nopadding-x">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="译者序1：享受职业素养"><a href="#译者序1：享受职业素养" class="headerlink" title="译者序1：享受职业素养"></a>译者序1：享受职业素养</h3><blockquote>
+<p>（说“是”时）你对自己将会做某件事做了清晰的事实陈述，而且还明确说明了完成期限。那不是指别人，而是指你自己。你陈述的是自己会去执行的一项行动，而且，你不是“可能”去做，或是“可能做到”，而是“会”做到。</p>
+</blockquote>
+<h3 id="译者序2：负阴抱阳，知行合一"><a href="#译者序2：负阴抱阳，知行合一" class="headerlink" title="译者序2：负阴抱阳，知行合一"></a>译者序2：负阴抱阳，知行合一</h3><blockquote>
+<p>美的东西比丑的东西创建起来更廉价，也更快捷。构建、维护一个美的软件系统所花费的时间、金钱都要少于丑的系统。……美的系统是灵活、易于理解的，构建、维护它们就是一种快乐。</p>
+</blockquote>
+<h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><blockquote>
+<p>除此之外，这种责任之中还包括神圣的使命感。身为一名工程师，你比任何管理者可能都了解得更透彻。了解这些也意味着你肩负着要敢于行动的重大责任。</p>
+</blockquote>
+<h3 id="第1章-专业主义"><a href="#第1章-专业主义" class="headerlink" title="第1章 专业主义"></a>第1章 专业主义</h3><blockquote>
+<p>经过反省，我意识到没有对例行程序进行测试就交付软件是不负责任的。为了如期交付产品，我忽略了测试环节，整个过程中只考虑要如何保全自己的颜面，却没顾及客户和雇主的声誉。</p>
+</blockquote>
+<blockquote>
+<p>不，我其实是想告诉你，要对自己的不完美负责。代码中难免会出现bug，但这并不意味着你不用对它们负责；没人能写出完美的软件，但这并不表示你不用对不完美负责。</p>
+</blockquote>
+<blockquote>
+<p>所谓专业人士，就是能对自己犯下的错误负责的人，哪怕那些错误实际上在所难免。所以，雄心勃勃的专业人士们，你们要练习的第一件事就是“道歉”。道歉是必要的，但还不够。你不能一而再、再而三地犯相同的错误。职业经验多了之后，你的失误率应该快速减少，甚至渐近于零。失误率永远不可能等于零，但你有责任让它无限接近零。</p>
+</blockquote>
+<blockquote>
+<p>如果你希望自己的软件灵活可变，那就应该时常修改它！</p>
+</blockquote>
+<blockquote>
+<p>下面列出了每个专业软件开发人员必须精通的事项。设计模式。必须能描述GOF书中的全部24种模式，同时还要有POSA书中的多数模式的实战经验。设计原则。必须了解SOLID原则，而且要深刻理解组件设计原则。方法。必须理解XP、Scrum、精益、看板、瀑布、结构化分析及结构化设计等。实践。必须掌握测试驱动开发、面向对象设计、结构化编程、持续集成和结对编程。工件。必须了解如何使用UML图、DFD图、结构图、Petri网络图、状态迁移图表、流程图和决策表。</p>
+</blockquote>
+<blockquote>
+<p>每位专业软件开发人员都有义务了解自己开发的解决方案所对应的业务领域。</p>
+</blockquote>
+<blockquote>
+<p>雇主的问题就是你的问题。你必须弄明白这些问题，并寻求最佳的解决方案。每次开发系统，都应该站在雇主的角度来思考，确保开发的功能真正能满足雇主的需要。</p>
+</blockquote>
+<blockquote>
+<p>专业人士都清楚自己的自负，也知道上天会注意到这种自负，并加以惩戒。如若果真遭遇挫折，最好的办法就是按照霍华德说的——一笑了之吧！</p>
+</blockquote>
+<h3 id="第2章-说“不”"><a href="#第2章-说“不”" class="headerlink" title="第2章 说“不”"></a>第2章 说“不”</h3><blockquote>
+<p>能就是能，不能就是不能。不要说‘试试看’。</p>
+</blockquote>
+<blockquote>
+<p>专业人士敢于说明真相而不屈从于权势。专业人士有勇气对他们的经理说“不”。</p>
+</blockquote>
+<blockquote>
+<p>因为只有敢于说“不”，才能真正做成一些事情。</p>
+</blockquote>
+<blockquote>
+<p>许诺“尝试”，就意味着你承认自己之前未尽全力，承认自己还有余力可施。许诺“尝试”，意味着只要你再加把劲还是可以达成目标的；而且，这也是一种表示你将再接再厉去实现目标的承诺。</p>
+</blockquote>
+<blockquote>
+<p>如果承诺尝试，你其实也在承诺将改变自己原来的方案。你是在承认原来的方案中存在不足。如果承诺尝试，你其实是在告诉他们，你有新方案。新方案是什么？你将对自己的行为做出哪些改变？你说你在“尝试”，那么你的做法将会有何不同？</p>
+</blockquote>
+<blockquote>
+<p>（经理人数）的平方+ 2×（新经理人数）+ Bob的孩子数&#x3D; 最后时刻增加的天数</p>
+</blockquote>
+<blockquote>
+<p>“有可能写出好代码吗？有可能坚守专业主义精神吗？”我的回答是：“是的。但你要学会如何说‘不’。”</p>
+</blockquote>
+<h3 id="第3章-说“是”"><a href="#第3章-说“是”" class="headerlink" title="第3章 说“是”"></a>第3章 说“是”</h3><blockquote>
+<p>如果最终目标依赖于他人，那么你就应该采取些具体行动，接近最终目标。</p>
+</blockquote>
+<blockquote>
+<p>如果你不尽早告诉他人可能的问题，就错失了让他们帮助你达成目标、兑现承诺的机会。</p>
+</blockquote>
+<blockquote>
+<p>专业人士不需要对所有请求都回答“是”。不过，他们应该努力寻找创新的方法，尽可能做到有求必应。当专业人士给出肯定回答时，他们会使用正式的承诺，以确保各方能明白无误地理解承诺的内容。</p>
+</blockquote>
+<h3 id="第4章-编码"><a href="#第4章-编码" class="headerlink" title="第4章 编码"></a>第4章 编码</h3><blockquote>
+<p>我发现，要精熟掌握每项技艺，关键都是要具备“信心”和“出错感知”能力。</p>
+</blockquote>
+<blockquote>
+<p>我使用将时间分块的方法来解决这个问题。我会花专门的一块时间，也许是一个小时，来处理造成焦虑的问题，而不是强迫自己忍受着内心的焦虑煎熬继续编程。如果小孩生病了，我会打个电话回家询问一下情况。如果和妻子之间此前有点争论，我会打电话和她好好沟通清楚。如果出现金钱方面的问题，我会花些时间思考如何才能处理好财务问题。我知道我不可能在这一小时里就解决全部问题，但这样做可能就可以减少心中的焦虑，使后台进程终止。</p>
+</blockquote>
+<blockquote>
+<p>当然，中断无法避免，总有干扰会打断你、消耗你的时间。发生这种情况时要记住一点，也许下次也会轮到你去打断别人请求帮助。因此，礼貌地表现出乐于助人的态度才是专业的态度。</p>
+</blockquote>
+<blockquote>
+<p>软件开发是一场马拉松，而不是短跑冲刺。</p>
+</blockquote>
+<blockquote>
+<p>管理延迟的诀窍，便是早期检测和保持透明。最糟糕的情况是，你一直都在告诉每个人你会按时完成工作，到最后期限来临前你还在这样说，但最终你只能让他们大失所望。不要这么做。</p>
+</blockquote>
+<blockquote>
+<p>因此，不应该采用额外加班加点工作的方案，除非以下三个条件都能满足：（1）你个人能挤出这些时间；（2）短期加班，最多加班两周；（3）你的老板要有后备预案，以防万一加班措施失败了。最后一条至为关键。如果老板无法向你清楚说明加班方案失败的后备预案，那么你就不该同意接受加班方案。</p>
+</blockquote>
+<blockquote>
+<p>编程很难，事实上，仅凭一己之力无法写出优秀的代码。既使你的技能格外高超，也肯定能从另外一名程序员的思考与想法中获益。</p>
+</blockquote>
+<blockquote>
+<p>要清楚团队伙伴的状态。如果有人看起来遇到了麻烦，就应该向他提供帮助。帮助别人所带来的显著影响一定会让你感到相当惊讶。给他人提供帮助并非说明你比人家聪明很多，而是因为你带来了一个新的视角，对于解决问题起到了显著的催化作用。</p>
+</blockquote>
+<blockquote>
+<p>帮助别人的时候，你可以坐下来和他一起写代码，为此需预留出一个小时甚至更长的时间，当然实际也许没那么久，但是不要让自己看起来十分仓促，仿佛只是随便应付。要全情投入到任务中。当你离开时，可能会发现自己从中收获的东西比给予的还要多。</p>
+</blockquote>
+<blockquote>
+<p>要记住，如同要以乐于助人为荣一样，也要以乐于接受别人的帮助为荣。</p>
+</blockquote>
+<blockquote>
+<p>因此，再强调一次，花时间手把手地辅导年轻程序员是资深程序员的专业职责所在。同样道理，向资深导师寻求辅导也是年轻程序员的专业职责。</p>
+</blockquote>
+<h3 id="第5章-测试驱动开发"><a href="#第5章-测试驱动开发" class="headerlink" title="第5章 测试驱动开发"></a>第5章 测试驱动开发</h3><blockquote>
+<p>（1）在编好失败单元测试之前，不要编写任何产品代码。（2）只要有一个单元测试失败了，就不要再写测试代码；无法通过编译也是一种失败情况。（3）产品代码恰好能够让当前失败的单元测试成功通过即可，不要多写。</p>
+</blockquote>
+<blockquote>
+<p>看到糟糕代码时，你为什么不修改呢？看到混乱的函数时，你的第一反应是：“真是一团糟，这个函数需要整理。”你的第二反应是：“我不会去碰它！”为什么？因为你知道，如果去动它，就要冒破坏它的风险；而如果你破坏了它，那么它就缠上你了。</p>
+</blockquote>
+<h3 id="第6章-练习"><a href="#第6章-练习" class="headerlink" title="第6章 练习"></a>第6章 练习</h3><blockquote>
+<p>职业程序员用自己的时间来练习。老板的职责不包括避免你的技术落伍，也不包括为你打造一份好看的履历。</p>
+</blockquote>
+<h3 id="第7章-验收测试"><a href="#第7章-验收测试" class="headerlink" title="第7章 验收测试"></a>第7章 验收测试</h3><blockquote>
+<p>专业开发人员的“完成”只能有一个含义：完成，就是完成。</p>
+</blockquote>
+<blockquote>
+<p>你应该编写整套的自动化测试，它们全都通过，就意味着满足了所有的要求。如果对功能的验收测试全部通过，就算真正完成了。</p>
+</blockquote>
+<blockquote>
+<p>专业程序员会避免这种情况。相比手动测试，自动化测试的成本非常低，让人手工执行测试脚本不划算。专业开发人员认为，实现验收测试的自动化是自己的责任。</p>
+</blockquote>
+<blockquote>
+<p>几十年来，设计专家一直在教导我们，要把GUI和业务逻辑分开。</p>
+</blockquote>
+<blockquote>
+<p>要解决开发方和业务方沟通问题，我所知道的唯一有效的办法就是编写自动化的验收测试。这些测试足够正式，所以其结果有权威性。这些测试不会造成模糊，也不可能与真实系统脱节。它们，就是无可挑剔的需求文档。</p>
+</blockquote>
+<h3 id="第9章-时间管理"><a href="#第9章-时间管理" class="headerlink" title="第9章 时间管理"></a>第9章 时间管理</h3><blockquote>
+<p>关于会议，有两条真理：（1）会议是必需的；（2）会议浪费了大量的时间。</p>
+</blockquote>
+<blockquote>
+<p>这话有点儿不中听，但你理应把自己的项目摆在最重要的位置。当然，团队之间的互相帮助也是应当的，所以你可能需要与团队中其他同事和主管商量是否要参加这类会议。</p>
+</blockquote>
+<blockquote>
+<p>“凡是不能在5分钟内解决的争论，都不能靠辩论解决。”争论之所以要花这么多时间，是因为各方都拿不出足够有力的证据。所以这类争论依据的不是事实，而是信念。</p>
+</blockquote>
+<blockquote>
+<p>有人会尝试借助个人能力赢得争论。他们可能提高嗓门，近距离与你对视，或者摆出不屑的姿态。但这都不重要，长期来看，强力是无法解决争论的，最终还是需要数据。</p>
+</blockquote>
+<blockquote>
+<p>有人会表现得非常被动。他们同意结束争论，之后却消极对待结果，拒绝为解决问题出一份力。他们会安慰自己说：“既然其他人想要这么办，就这么办吧。”这可能是非专业的行为中最糟糕的了。千万千万不要这样做。如果你同意了，就必须拿出行动来。</p>
+</blockquote>
+<blockquote>
+<p>有时候你工作时会心不在焉。很可能是因为要做的事情让人恐慌、难受，或者厌烦。你可能会认为，工作是你被迫面对的，自己无从脱身。或者，你就是不喜欢这份工作。</p>
+</blockquote>
+<blockquote>
+<p>专业开发人员会评估每个任务的优先级，排除个人的喜好和需要，按照真实的紧急程度来执行任务。</p>
+</blockquote>
+<blockquote>
+<p>慎重的态度和积累的经验可以帮你避免某些死胡同，但是没法完全避免所有的。所以你真正需要的是，在走入死胡同时可以迅速意识到，并有足够的勇气走回头路。这就是所谓的坑法则（The Rule of Holes）：如果你掉进了坑里，别挖。</p>
+</blockquote>
+<blockquote>
+<p>专业开发人员不会执拗于不容放弃也无法绕开的主意。他们会保持开放的头脑来听取其他意见，所以即使走到尽头，他们仍然有其他选择。</p>
+</blockquote>
+<h3 id="第10章-预估"><a href="#第10章-预估" class="headerlink" title="第10章 预估"></a>第10章 预估</h3><blockquote>
+<p>问题在于，不同的人对预估有不同的看法。业务方觉得预估就是承诺。开发方认为预估就是猜测。两者相差迥异。</p>
+</blockquote>
+<blockquote>
+<p>专业开发人员不随便承诺，除非他们确切知道可以完成。道理就是这么简单。如果你被要求承诺做自己不确定的事情，那么就应当坚决拒绝。如果要求你承诺在某天完成，但是需要每天加班，周末加班，取消休假，那么最后的决定取决于你；不过，不要违背自己的意愿去勉强。</p>
+</blockquote>
+<blockquote>
+<p>专业开发人员能够清楚区分预估和承诺。只有在确切知道可以完成的前提下，他们才会给出承诺。</p>
+</blockquote>
+<blockquote>
+<p>μ&#x3D;（O+4N+P）&#x2F;6</p>
+</blockquote>
+<blockquote>
+<p>在关联预估中，所有任务都写在卡片上，卡片上没有任何关于预估的信息。让参与预估的人围成一圈站在桌子边或是墙边，把卡片打乱铺开。大家保持静默，只是卡片按照任务所需时间的长短排序，需要时间长的放右边，短的放左边。任何时候，任何人，都可以移动任何卡片，不需要关心之前是否有人移动过。如果哪张卡片移动过超过η次，就需要抽出来单独讨论。最终，静默的排序终止。大家开始讨论，详细了解排序意见的分歧所在，也可以通过简短的设计讨论或者手绘的线框草图来帮助取得共识。</p>
+</blockquote>
+<blockquote>
+<p>专业开发人员一旦做了承诺，就会提供确定的数字，按时兑现。但是大多数情况下，他们都不会做这种承诺，而是提供概率预估，来描述期望的完成时间及可能的变数。</p>
+</blockquote>
+<h3 id="第11章-压力"><a href="#第11章-压力" class="headerlink" title="第11章 压力"></a>第11章 压力</h3><blockquote>
+<p>即使有压力，专业开发人员也会冷静果断。尽管压力不断增大，他仍然会坚守所受的训练和纪律，他知道这些是他赖以战胜由最后期限和承诺所带来的压力感的最好方法。</p>
+</blockquote>
+<blockquote>
+<p>应当避免对没有把握能够达成的最后期限做出承诺，这一点很重要。业务方总是期望能够拿到这些承诺，因为他们想消除风险。我们要做的就是使风险定量化并将它们陈述给业务方，这样他们就能做好相应的准备。做不切实际的承诺会阻碍目标的实现，对公司和个人都没好处。</p>
+</blockquote>
+<blockquote>
+<p>让系统、代码和设计尽可能整洁，就可以避免压力。这并非是说我们要花无穷无尽的时间去清理代码，而只是说不要容忍混乱。混乱会降低速度，导致工期延误，承诺失信。因此，要尽力保持输出成果整洁干净。</p>
+</blockquote>
+<blockquote>
+<p>观察自己在危机时刻中的反应，就可以了解自己的信念。如果在危机中依然遵循着你守持的纪律，就说明你确实相信那些纪律。反过来说，如果在危机中改变行为，就说明你并不真正相信常规行为中的原则。</p>
+</blockquote>
+<blockquote>
+<p>正确应对压力。长夜漫漫无心睡眠，无助于更快地解决问题。呆坐着烦躁不安也于事无补。而你可能会犯的最严重的错误，就是鲁莽仓促！要避免产生孤注一掷的想法。鲁莽仓促只会把你带入更深的深渊。</p>
+</blockquote>
+<blockquote>
+<p>让你的团队和主管知道你正身陷困境之中。告诉他们你所制定的走出困境的最佳计划。请求他们的支援和指引。避免产生的惊恐。没有东西比惊恐更令人愤怒和失去理性。惊恐会让你的压力增大十倍。</p>
+</blockquote>
+<blockquote>
+<p>当事情十分困难时，要坚信你的纪律原则。之所以你会将之奉为纪律，是因为它们可以指引你度过高压时期。这时候尤其要留意各条纪律原则。这不是质疑或无端放弃它们的时候。</p>
+</blockquote>
+<blockquote>
+<p>结对！当头脑发热时，找一个愿意和你一起结对编程的伙伴。你会前进得更快，而缺陷却会更少。结对伙伴会帮助你守住原则，制止你的精神错乱。</p>
+</blockquote>
+<blockquote>
+<p>应对压力的诀窍在于，能回避压力时尽可能地回避，当无法回避时则勇敢直面压力。可以通过慎重承诺、遵循自己的纪律原则、保持整洁等来回避压力。直面压力时，则要保持冷静，与别人多多沟通，坚守自己的原则纪律，并寻求他人的帮助。</p>
+</blockquote>
+<h3 id="第14章-辅导、学徒期与技艺"><a href="#第14章-辅导、学徒期与技艺" class="headerlink" title="第14章 辅导、学徒期与技艺"></a>第14章 辅导、学徒期与技艺</h3><blockquote>
+<p>学校能够传授的是计算机编程的理论。但是学校并不会也无法传授作为一名编程匠者所需掌握的原则、实践和技能。这些东西只有经由师徒个体间多年的细心监督和辅导才能获得。软件行业中像我们这样的一批人必须要面对这一事实，即指引下一代软件开发人员成熟起来的重任无法寄希望于大学教育，现在这个重任已经落到了我们肩上。建立一种包含学徒期、实习期和长期指引的机制已是迫在眉睫。</p>
+</blockquote>
+<h3 id="附录-工具"><a href="#附录-工具" class="headerlink" title="附录 工具"></a>附录 工具</h3><blockquote>
+<p>用于用户界面测试的工具，我最喜欢的是Selenium和Watir。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="category-chain-item">读书笔记</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" class="category-chain-item">微信读书</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="print-no-link">#读书笔记</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>《代码整洁之道：程序员的职业素养》读书笔记</div>
+      <div>https://zengweisong.github.io/reading/books/0b3a092b242a2e06c1a6e513/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>曾伟松</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/reading/books/0a080cb273769818fb61d500/" title="《考研百科》读书笔记">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">《考研百科》读书笔记</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/reading/books/14e7d6d1f7d058cc3071f56d/" title="《在峡江的转弯处：陈行甲人生笔记》读书笔记">
+                        <span class="hidden-mobile">《在峡江的转弯处：陈行甲人生笔记》读书笔记</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+
+    
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="site-colophon">
+    <a class="site-colophon__name" href="/">曾伟松</a>
+    <nav aria-label="页脚导航">
+      <a href="/projects/">项目</a>
+      <a href="/reading/">阅读</a>
+      <a href="/blog/">文章</a>
+      <a href="/about/">关于</a>
+    </nav>
+  </div>
+  
+    <div class="footer-content">
+      <span>曾伟松 · 把复杂，变简单。</span>
+    </div>
+  
+  
+  
+  <a class="site-colophon__top" href="#" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+
+<script  src="/vendor/jquery-3.6.4/jquery.min.js" ></script>
+<script  src="/vendor/bootstrap-4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+
+
+
+  
+  
+    <script src="/js/developer-portfolio.js?v=d0ebf27bbb"></script>
+  
+    <script src="/js/aurora-pages.js?v=8edfbbdbc6"></script>
+  
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
+
+

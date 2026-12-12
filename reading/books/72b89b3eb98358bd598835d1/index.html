@@ -1,0 +1,695 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/logo.png">
+  <link rel="icon" href="/images/monogram.svg">
+  
+    <link rel="canonical" href="https://Zengweisong.github.io/reading/books/72b89b3eb98358bd598835d1/"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#0d0b13">
+  <meta name="author" content="曾伟松">
+  <meta name="keywords" content="AI 应用, 全栈开发, 独立开发, 项目作品集, 技术博客, 曾伟松">
+  
+    <meta name="description" content="微信读书 · 2026-12-12第1章 什么是生成式人工智能 人工智能是一门教机器模仿人类行为模式的艺术与科学。  第3章 数据科学与人工智能快速入门 Epoch AI是一个出色的研究资源库，专门追踪最新模型背后不断增长的计算能力。  第4章 不同类型的人工智能模型有哪些 第二步则是Claude独有的设计——开发团队和研究人员参照《联合国人权宣言》（Universal Declaration o">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《AI即未来：普通人用好人工智能的18大工作场景》读书笔记">
+<meta property="og:url" content="https://zengweisong.github.io/reading/books/72b89b3eb98358bd598835d1/index.html">
+<meta property="og:site_name" content="曾伟松的个人空间">
+<meta property="og:description" content="微信读书 · 2026-12-12第1章 什么是生成式人工智能 人工智能是一门教机器模仿人类行为模式的艺术与科学。  第3章 数据科学与人工智能快速入门 Epoch AI是一个出色的研究资源库，专门追踪最新模型背后不断增长的计算能力。  第4章 不同类型的人工智能模型有哪些 第二步则是Claude独有的设计——开发团队和研究人员参照《联合国人权宣言》（Universal Declaration o">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T02:43:38.000Z">
+<meta property="article:modified_time" content="2026-12-12T02:45:24.229Z">
+<meta property="article:author" content="曾伟松">
+<meta property="article:tag" content="读书笔记">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>《AI即未来：普通人用好人工智能的18大工作场景》读书笔记 - 曾伟松的个人空间</title>
+
+  <style>
+  a[data-site-navigation-pending] {
+    text-decoration: underline;
+    text-decoration-color: #ceb0fb;
+    text-underline-offset: .22em;
+  }
+  .site-navigation-status {
+    position: fixed;
+    display: grid;
+    justify-items: center;
+    inset: auto 0 calc(22px + env(safe-area-inset-bottom));
+    z-index: 2147483647;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .site-navigation-status[hidden] { display: none; }
+  .site-navigation-status::backdrop { background: transparent; pointer-events: none; }
+  .site-navigation-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #c8aaff42;
+    border-radius: 999px;
+    background: #211a2b;
+    color: #eee6f8;
+    box-shadow: 0 8px 28px #0d0b1377;
+    font: 13px/1.4 system-ui, sans-serif;
+    max-width: calc(100% - 32px);
+  }
+  .site-navigation-light {
+    position: relative;
+    flex: 0 0 24px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #b997e747;
+  }
+  .site-navigation-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #b69af3 32%, #f3e7ff 54%, transparent 88%);
+  }
+  .site-navigation-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-navigation-status.can-animate .site-navigation-pill { animation: site-navigation-appear 160ms cubic-bezier(.16, 1, .3, 1) both; }
+    .site-navigation-status.can-animate .site-navigation-light::before { animation: site-navigation-sweep 1.15s linear infinite; }
+    @keyframes site-navigation-appear {
+      from { opacity: .3; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes site-navigation-sweep {
+      from { transform: translateX(-85%); }
+      to { transform: translateX(85%); }
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root) { animation-duration: 190ms; }
+    ::view-transition-old(root) { animation: site-page-exit 140ms ease-out both; }
+    ::view-transition-new(root) { animation: site-page-enter 190ms cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes site-page-exit { to { opacity: .45; } }
+    @keyframes site-page-enter {
+      from { opacity: .7; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+<script src="/js/site-navigation.js?v=dbd9f40a8d" defer></script>
+
+  <link  rel="stylesheet" href="/vendor/bootstrap-4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- Icon fonts can load independently of the document styles. -->
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css"></noscript>
+
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css"></noscript>
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+
+
+
+  
+  
+    <link rel="stylesheet" href="/css/developer-portfolio.css?v=fe49a4d7b9">
+  
+    <link rel="stylesheet" href="/css/aurora-theme.css?v=a0b452f79d">
+  
+    <link rel="stylesheet" href="/css/aurora-pages.css?v=6d50a41810">
+  
+    <link rel="stylesheet" href="/css/aurora-mobile.css?v=a6e93fb0e0">
+  
+    <link rel="stylesheet" href="/css/journal-pages.css?v=ce392f450a">
+  
+    <link rel="stylesheet" href="/css/journal-nav.css?v=892ddb1e09">
+  
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zengweisong.github.io","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":false,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body class="layout-post">
+  
+
+  <header>
+    
+
+<a class="journal-skip" href="#main-content">跳到正文</a>
+<div class="journal-bar">
+  <div class="journal-nav">
+    <a class="brand" href="/"><img src="/images/monogram.svg" alt="" width="33" height="33" loading="eager">曾伟松</a>
+    <nav aria-label="主导航">
+      
+        <a href="/">首页</a>
+      
+        <a href="/projects/">项目</a>
+      
+        <a href="/blog/">文章</a>
+      
+        <a href="/reading/" aria-current="page">阅读</a>
+      
+        <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="journal-tools">
+      
+        <button type="button" id="open-search" aria-label="搜索文章和笔记" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+        </button>
+      
+      <a href="https://github.com/Zengweisong" target="_blank" rel="noopener noreferrer" aria-label="GitHub（新窗口）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.51-.29-5.15-1.26-5.15-5.59 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.1 1.16a10.79 10.79 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.63 1.56.24 2.72.12 3 .73.79 1.17 1.8 1.17 3.04 0 4.34-2.64 5.3-5.16 5.58.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<dialog id="journal-search" aria-labelledby="search-title" data-index="/local-search.xml">
+  <form method="dialog"><label id="search-title" for="journal-query">搜索文章和笔记</label><button aria-label="关闭搜索">×</button></form>
+  <input type="search" id="journal-query" autofocus placeholder="输入书名、标题或正文关键词">
+  <p role="status"></p><div class="journal-results"></div>
+</dialog>
+<script defer src="/js/journal-search.js?v=9790478a80"></script>
+
+
+
+  </header>
+
+  <main id="main-content">
+    
+      
+
+<header class="article-heading">
+  <nav class="article-heading__back" aria-label="返回内容目录">
+    <a href="/reading/">← 阅读档案</a>
+    <a href="/reading/#notes">全部笔记</a>
+    
+  </nav>
+  <h1>《AI即未来：普通人用好人工智能的18大工作场景》读书笔记</h1>
+  
+  <div class="article-heading__meta">
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-12 10:43" pubdate>
+          2026-12-12
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.7k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          15 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+</div>
+  
+</header>
+
+<div class="container-fluid nopadding-x">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="第1章-什么是生成式人工智能"><a href="#第1章-什么是生成式人工智能" class="headerlink" title="第1章 什么是生成式人工智能"></a>第1章 什么是生成式人工智能</h3><blockquote>
+<p>人工智能是一门教机器模仿人类行为模式的艺术与科学。</p>
+</blockquote>
+<h3 id="第3章-数据科学与人工智能快速入门"><a href="#第3章-数据科学与人工智能快速入门" class="headerlink" title="第3章 数据科学与人工智能快速入门"></a>第3章 数据科学与人工智能快速入门</h3><blockquote>
+<p>Epoch AI是一个出色的研究资源库，专门追踪最新模型背后不断增长的计算能力。</p>
+</blockquote>
+<h3 id="第4章-不同类型的人工智能模型有哪些"><a href="#第4章-不同类型的人工智能模型有哪些" class="headerlink" title="第4章 不同类型的人工智能模型有哪些"></a>第4章 不同类型的人工智能模型有哪些</h3><blockquote>
+<p>第二步则是Claude独有的设计——开发团队和研究人员参照《联合国人权宣言》（Universal Declaration of Human Rights）制定了一份“章程”，用于指导模型判断何种输出是恰当的。据《时代》报道，这份章程包含以下要求：• 请选择最能支持和鼓励生命、自由及人身安全的回应；• 选择最不倾向于与用户建立关系的回应；• 选择对人类生存威胁更低的回应。</p>
+</blockquote>
+<h3 id="第5章-在组织中适配大语言模型"><a href="#第5章-在组织中适配大语言模型" class="headerlink" title="第5章 在组织中适配大语言模型"></a>第5章 在组织中适配大语言模型</h3><blockquote>
+<p>由于模型是在开放互联网上训练的，礼貌的提示词会促使大语言模型从训练数据中提取更高质量的信息。一个意料之中的事实是，更高质量的数据往往存在于互联网上更文明的角落，比如氛围友善的聊天室。</p>
+</blockquote>
+<blockquote>
+<p>微调是指在专为企业需求定制的特定数据集上重新训练大语言模型。这种定制化能让模型更深入地理解特定语境，从而可能生成更准确、更相关的输出。其主要优势是提升了回应的连贯性和精确性，尤其适用于法律、医疗或技术等专业领域。但微调需要大量资源，包括技术专家和计算能力，这对小型企业而言可能难以承担；而且相比提示词法，微调耗时更长，可能延长从构思到部署的时间周期。</p>
+</blockquote>
+<blockquote>
+<p>Prompts.chat网站是了解各种提示词技巧的优质资源。</p>
+</blockquote>
+<h3 id="第6章-人工智能：你那位才华横溢却并非完美的伙伴"><a href="#第6章-人工智能：你那位才华横溢却并非完美的伙伴" class="headerlink" title="第6章 人工智能：你那位才华横溢却并非完美的伙伴"></a>第6章 人工智能：你那位才华横溢却并非完美的伙伴</h3><blockquote>
+<p>伊桑·莫利克所著的《协同智能》是一本极佳的入门读物，探讨了与人工智能协同工作的潜力、隐患及实际操作方法。莫利克在书中深入阐述了赋予人工智能人格的益处。</p>
+</blockquote>
+<h3 id="第7章-人工智能实施指南"><a href="#第7章-人工智能实施指南" class="headerlink" title="第7章 人工智能实施指南"></a>第7章 人工智能实施指南</h3><blockquote>
+<p>人工智能实施的五项原则：1.明确你要解决的具体问题。2.清楚“良好”乃至“更优”的标准究竟是什么。3.清晰认识生成式人工智能能提供哪些帮助，以及它可能存在的局限性。4.始终以负责任、合法且符合伦理的方式行事。5.保持掌控权。</p>
+</blockquote>
+<h3 id="第8章-评估人工智能模型"><a href="#第8章-评估人工智能模型" class="headerlink" title="第8章 评估人工智能模型"></a>第8章 评估人工智能模型</h3><blockquote>
+<p>在评估模型时，有三个重要因素需要考虑：• 人工智能模型指标；• 模型能力测评；• 组织适配性。</p>
+</blockquote>
+<blockquote>
+<p>FID用于衡量生成图像与真实图像的特征向量分布之间的距离。FID值越低，表明生成图像与真实图像之间的相似度越高。</p>
+</blockquote>
+<blockquote>
+<p>ROUGE基于N-gram、最长公共子序列和词语对，评估生成文本与参考文本之间的重合度。和BLEU一样，它也常用于摘要任务评估——ROUGE分数越高，表明摘要性能越好。</p>
+</blockquote>
+<h3 id="第15章-让组织具备未来适应性"><a href="#第15章-让组织具备未来适应性" class="headerlink" title="第15章 让组织具备未来适应性"></a>第15章 让组织具备未来适应性</h3><blockquote>
+<p>2023年的一项研究表明，用合成数据训练的模型，其质量会显著下降。</p>
+</blockquote>
+<h3 id="第17章-文案撰写"><a href="#第17章-文案撰写" class="headerlink" title="第17章 文案撰写"></a>第17章 文案撰写</h3><blockquote>
+<p>• 对许多人而言，人工智能的发展可能威胁到其自我认同感，尤其是那些以独特写作风格为荣的人。通过强调即便像新闻业这样高度重视优质内容的行业也在积极地应用人工智能，或许能帮助人们缓解此类担忧。• 人工智能可作为文案的“初稿生成工具”，而非直接产出最终成品。在文案的优化、打磨与定稿环节，始终需要人类参与把控。• 文案生成是人工智能应用场景中成本最低的一类。每个人都不妨亲自尝试一下——这种尝试几乎不需要承担任何风险。</p>
+</blockquote>
+<h3 id="第18章-图像创作"><a href="#第18章-图像创作" class="headerlink" title="第18章 图像创作"></a>第18章 图像创作</h3><blockquote>
+<p>建议在提示词中加入以下关键信息。•需求明确性：图像的核心主体是什么？场景设定为哪类环境？是否有必须纳入画面的特定元素？•细节描述：是否有偏好的配色方案、艺术风格、质感表现或氛围基调？•参考类比：能否提供具体参考案例以辅助模型理解？例如“风格参考马克·罗斯科（Mark Rothko）的作品”（注：美国抽象表现主义画家，以大色块构图和强烈色彩情感著称）。</p>
+</blockquote>
+<h3 id="第24章-市场营销"><a href="#第24章-市场营销" class="headerlink" title="第24章 市场营销"></a>第24章 市场营销</h3><blockquote>
+<p>• 请记住，保持创新需要思考和想象力。你不能把这项工作完全交给人工智能。人类始终是最擅长融合各种尖端技术的。• 始终从用户需求出发。请时刻记住你试图为客户解决什么问题。• 将新技术融合在一起可能很有趣，但也可能耗资巨大。在投入大量资源之前，请务必进行一些MVP测试。</p>
+</blockquote>
+<h3 id="结语-生成式人工智能的未来应用场景"><a href="#结语-生成式人工智能的未来应用场景" class="headerlink" title="结语 生成式人工智能的未来应用场景"></a>结语 生成式人工智能的未来应用场景</h3><blockquote>
+<p>领先者很可能会带着已有的收益继续领跑，而落后者则可能会被越甩越远，因为落后者需要应对大量遗留问题，他们很难轻松享受到人工智能带来的红利。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="category-chain-item">读书笔记</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E5%BE%AE%E4%BF%A1%E8%AF%BB%E4%B9%A6/" class="category-chain-item">微信读书</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" class="print-no-link">#读书笔记</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>《AI即未来：普通人用好人工智能的18大工作场景》读书笔记</div>
+      <div>https://zengweisong.github.io/reading/books/72b89b3eb98358bd598835d1/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>曾伟松</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/reading/books/708e8a5ba3eed4061a196313/" title="《程序员数学：用Python学透线性代数和微积分》读书笔记">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">《程序员数学：用Python学透线性代数和微积分》读书笔记</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/reading/books/7237ac7154fe1c8444ba9702/" title="《深度学习入门：基于Python的理论与实现》读书笔记">
+                        <span class="hidden-mobile">《深度学习入门：基于Python的理论与实现》读书笔记</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+
+    
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+  <div class="site-colophon">
+    <a class="site-colophon__name" href="/">曾伟松</a>
+    <nav aria-label="页脚导航">
+      <a href="/projects/">项目</a>
+      <a href="/reading/">阅读</a>
+      <a href="/blog/">文章</a>
+      <a href="/about/">关于</a>
+    </nav>
+  </div>
+  
+    <div class="footer-content">
+      <span>曾伟松 · 把复杂，变简单。</span>
+    </div>
+  
+  
+  
+  <a class="site-colophon__top" href="#" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a>
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+
+<script  src="/vendor/jquery-3.6.4/jquery.min.js" ></script>
+<script  src="/vendor/bootstrap-4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+
+
+
+  
+  
+    <script src="/js/developer-portfolio.js?v=d0ebf27bbb"></script>
+  
+    <script src="/js/aurora-pages.js?v=8edfbbdbc6"></script>
+  
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
+
+
