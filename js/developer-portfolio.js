@@ -237,6 +237,24 @@
     const surface = lightbox.querySelector('[data-lightbox-surface]');
     const image = lightbox.querySelector('img');
     const closeButton = lightbox.querySelector('[data-lightbox-close]');
+    const zoomButton = lightbox.querySelector('[data-lightbox-zoom]');
+    const viewport = lightbox.querySelector('.shot-scroll');
+    const controls = [closeButton, zoomButton, viewport];
+    function zoom(active) {
+      viewport.classList.toggle('is-zoomed', active);
+      zoomButton.setAttribute('aria-pressed', String(active));
+      zoomButton.textContent = active ? '缩小' : '放大';
+      viewport.scrollTop = viewport.scrollLeft = 0;
+    }
+    zoomButton.addEventListener('click', () => zoom(!viewport.classList.contains('is-zoomed')));
+    image.addEventListener('click', event => {
+      const {left, top, width, height} = image.getBoundingClientRect();
+      const x = (event.clientX - left) / width;
+      const y = (event.clientY - top) / height;
+      zoom(!viewport.classList.contains('is-zoomed'));
+      viewport.scrollLeft = image.width * x - viewport.clientWidth / 2;
+      viewport.scrollTop = image.height * y - viewport.clientHeight / 2;
+    });
     let lastTrigger = null;
     let closeToken = 0;
 
@@ -253,7 +271,7 @@
         complete: () => {
           if (token !== closeToken) return;
           lightbox.hidden = true;
-          image.src = '';
+          image.removeAttribute('src');
           document.body.classList.remove('portfolio-lightbox-open');
           lastTrigger?.focus();
         }
@@ -267,6 +285,7 @@
         image.src = button.dataset.lightboxImage;
         image.alt = button.dataset.lightboxAlt || '';
         lightbox.hidden = false;
+        zoom(false);
         document.body.classList.add('portfolio-lightbox-open');
 
         const rect = button.getBoundingClientRect();
@@ -282,7 +301,13 @@
       if (event.target === lightbox) close();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !lightbox.hidden) close();
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const index = controls.indexOf(document.activeElement);
+        controls[(index + controls.length + (event.shiftKey ? -1 : 1)) % controls.length].focus();
+      }
     });
   }
 

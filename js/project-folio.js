@@ -7,9 +7,6 @@
   const display=document.querySelector('.folio-display'), dialog=document.querySelector('.folio-dialog');
   const bySlug=new Map(projects.map(project=>[project.slug,project]));
   let current=projects[0].slug,fade,selection=0;
-  function portrait(image){image.classList.toggle('is-portrait',image.dataset.fit==='contain'||image.naturalHeight>image.naturalWidth*1.7)}
-  const firstImage=display.querySelector('img');
-  if(firstImage.complete)portrait(firstImage);else firstImage.addEventListener('load',()=>portrait(firstImage),{once:true});
   async function select(row){
     const project=bySlug.get(row.dataset.project);
     if(!project||project.slug===current)return;
@@ -19,7 +16,8 @@
     const image=row.querySelector('.folio-source').cloneNode();image.hidden=false;image.className='folio-preview';image.src=image.dataset.src;
     try{await image.decode()}catch{return}
     if(token!==selection)return;
-    portrait(image);display.replaceChildren(image);
+    display.dataset.art=project.slug;
+    display.querySelector('.product-window').replaceChildren(image);
     document.querySelector('[data-preview-name]').textContent=project.name;
     document.querySelector('[data-preview-number]').textContent=`${String(projects.indexOf(project)+1).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}`;
     fade?.cancel();
@@ -46,7 +44,9 @@
   }
   document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{
     const project=bySlug.get(button.dataset.open);if(!project)return;
-    opener=button;const image=dialog.querySelector('[data-detail-image]');image.src=project.cover;image.alt=`${project.name} 界面`;
+    opener=button;
+    dialog.querySelector('.product-art').dataset.art=project.slug;
+    const image=dialog.querySelector('[data-detail-image]');image.src=project.cover;image.alt=`${project.name} 界面预览`;
     dialog.querySelector('#folio-detail-title').textContent=project.name;
     dialog.querySelector('[data-detail-type]').textContent=project.category.join(' / ');
     dialog.querySelector('[data-detail-description]').textContent=project.description;

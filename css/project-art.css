@@ -1,0 +1,148 @@
+/* All previews share the same art direction, including the narrow project index. */
+.product-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #161426;
+  line-height: 1;
+}
+.product-art::before, .product-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.product-art::before {
+  z-index: -1;
+  background: center / cover no-repeat url("../images/projects/silk.webp");
+  opacity: .88;
+}
+.product-art::after {
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.product-art[data-art="progress"]::before { filter: hue-rotate(-69deg) saturate(.8); transform: scaleX(-1); }
+.product-art[data-art="fitness-log"]::before { background-image: url("../images/projects/alloy.webp"); }
+.product-art:is([data-art="desktop-notes"],[data-art="mindcare-booking"])::before {
+  background-image: url("../images/projects/paper.webp");
+  filter: saturate(.66);
+}
+.product-art[data-art="mindcare-booking"]::before { filter: saturate(.31) hue-rotate(28deg); transform: scaleY(-1); }
+.product-art .product-window {
+  position: relative;
+  display: block;
+  width: min(84cqw, 122cqh);
+  border-radius: 2cqw;
+  box-shadow: 0 1px 0 #ffffffc4, 0 0 0 1px #ffffff91, 0 2cqh 4cqh #0504184a, 0 6cqh 10cqh #03021057;
+}
+.product-art .product-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: inherit;
+}
+.product-art[data-art="conversation-board"] .product-window { border-radius: 2.3% / 3.45%; }
+.product-art[data-art="progress"] .product-window {
+  aspect-ratio: 1.46;
+  overflow: hidden;
+}
+.product-art[data-art="progress"] img { border-radius: 0; }
+.product-art[data-art="mindcare-booking"] .product-window { width: min(84cqw, 144cqh); }
+.product-art:is([data-art="mindcare-booking"],[data-art="progress"]) .product-window::before {
+  content: "";
+  display: block;
+  height: 3.5cqw;
+  max-height: 5cqh;
+  background: radial-gradient(circle at 4% 50%, #f08176 .44cqw, transparent .53cqw),
+              radial-gradient(circle at 6% 50%, #eac165 .44cqw, transparent .53cqw),
+              radial-gradient(circle at 8% 50%, #7ec393 .44cqw, transparent .53cqw), #e9edec;
+  border-radius: 2cqw 2cqw 0 0;
+}
+.product-art[data-art="mindcare-booking"] img { border-radius: 0 0 2cqw 2cqw; }
+.product-art[data-art="fitness-log"] .product-window {
+  width: min(38cqh, 66cqw);
+  padding: .95cqh;
+  box-sizing: content-box;
+  border-radius: 5.7cqh;
+  background: #090a11;
+  box-shadow: 0 0 0 .22cqh #dee1ec, 0 0 0 .48cqh #474963, 0 0 0 .61cqh #e1e4f1, 0 5cqh 9cqh #000b;
+}
+.product-art[data-art="fitness-log"] img { border-radius: 4.8cqh; }
+.product-art[data-art="fitness-log"] .product-window::after {
+  content: "";
+  position: absolute;
+  top: 2.1%;
+  left: 36%;
+  width: 28%;
+  height: 3.3%;
+  background: #070810;
+  border-radius: 100px;
+}
+.product-art[data-art="desktop-notes"] .product-window {
+  width: min(79cqh, 78cqw);
+  box-shadow: none;
+  filter: drop-shadow(0 3cqh 3.6cqh #5326095c);
+}
+.folio-stage-foot { height: 75px; }
+.folio-detail-art { height: clamp(290px, 49dvh, 485px); }
+.folio-dialog .folio-close { background: #130e20b5; border: 1px solid #fff3; }
+.case-art, .vessel-digital__screen.product-art {
+  aspect-ratio: 1.36;
+  border: 0;
+  border-radius: clamp(16px, 2vw, 26px);
+  box-shadow: 0 26px 52px #08061555;
+}
+.case-art { cursor: zoom-in; }
+.case-art:is([data-art="desktop-notes"],[data-art="fitness-log"]) { aspect-ratio: 1.2; }
+.vessel-digital__screen.product-art { aspect-ratio: 1.5; }
+.vessel-digital__screen.product-art .product-window { margin-bottom: 7cqw; }
+.vessel-digital__screen.product-art > span { bottom: 2%; right: 3%; display: flex; align-items: center; gap: 16px; }
+.art-expand {
+  position: absolute;
+  bottom: 3.4%;
+  right: 2.6%;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 50%;
+  color: white;
+  background: #110f23bb;
+  border: 1px solid #fff4;
+  backdrop-filter: blur(12px);
+}
+.case-art:focus-visible, .shot-scroll:focus-visible { outline: 3px solid #ddc6ff; outline-offset: 4px; }
+.project-detail .screenshot-button { aspect-ratio: auto; align-self: start; padding: 0; }
+.portfolio-lightbox { padding: 54px 4vw 12px; }
+.portfolio-lightbox .shot-scroll { max-height: min(84dvh, 100dvh - 70px); max-width: 92vw; overflow: auto; overscroll-behavior: contain; border-radius: 12px; }
+.portfolio-lightbox .shot-scroll img { width: auto; max-width: 92vw; max-height: none; border-radius: 0; box-shadow: none; cursor: zoom-in; }
+.portfolio-lightbox .shot-scroll img[src*="fitness-log"] { max-width: min(92vw, 37.8dvh); }
+.portfolio-lightbox .shot-scroll.is-zoomed img { max-width: none; min-width: min(156vw, 1600px); cursor: zoom-out; }
+.portfolio-lightbox .shot-scroll.is-zoomed img[src*="desktop-notes"] { min-width: min(156vw, 720px); }
+.portfolio-lightbox .shot-scroll.is-zoomed img[src*="fitness-log"] { min-width: 0; width: min(175vw, 1080px); }
+.portfolio-lightbox .portfolio-lightbox__surface button { top: -48px; right: 0; width: 44px; height: 44px; }
+.portfolio-lightbox .portfolio-lightbox__surface [data-lightbox-zoom] { right: 52px; width: 72px; border-radius: 24px; font-size: 14px; }
+@media (max-width: 920px) {
+  .vessel-digital__screen.product-art { aspect-ratio: 1.28; }
+  .vessel-digital__screen.product-art .product-window { margin-bottom: 14cqw; }
+  .vessel-digital__screen.product-art > span { right: 5%; bottom: 3%; padding: 9px 14px; }
+  .vessel-digital__screen.product-art > span small { display: none; }
+}
+@media (max-width: 600px) {
+  .folio-detail-art { height: min(79vw, 340px); }
+  .folio-detail-art:is([data-art="fitness-log"],[data-art="desktop-notes"]) { height: min(106vw, 46dvh, 410px); }
+  .folio-dialog .folio-close { width: 44px; height: 44px; margin: 6px 6px -50px 0; }
+  .vessel-digital__screen.product-art { aspect-ratio: 1.18; }
+  .vessel-digital__screen.product-art .product-window { margin-bottom: 18cqw; }
+  .case-art:is([data-art="desktop-notes"],[data-art="fitness-log"]) { aspect-ratio: .9; }
+  .art-expand { width: 32px; height: 32px; padding: 7px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .product-window { transition: transform .36s cubic-bezier(.2,.7,.3,1); }
+  .case-art:hover .product-window, .vessel-digital__screen:hover .product-window { transform: scale(1.025); }
+}

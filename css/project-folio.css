@@ -24,9 +24,7 @@
 .folio-external i { font-size:12px; font-style:normal; opacity:.7; }
 .folio-index-foot { display:flex; justify-content:space-between; gap:20px; border-top:1px solid #ffffff13; padding-top:20px; font-size:12px; letter-spacing:.08em; color:var(--quiet); }
 .folio-stage { height:463px; border:1px solid #bb98de17; border-radius:25px; overflow:hidden; background:#17121e; }
-.folio-display { height:388px; display:flex; align-items:center; justify-content:center; padding:24px 22px 22px; overflow:hidden; }
-.folio-preview { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border:1px solid #d1b9e322; border-radius:10px; box-shadow:0 12px 35px #0004; background:#211b2a; }
-.folio-preview.is-portrait { object-fit:contain; object-position:center; border:0; box-shadow:none; background:none; }
+.folio-display { height:388px; }
 .folio-stage-foot { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:0 29px; font-size:12px; color:#ae95c4; }
 .folio-stage-foot>span:last-child { font-size:12px; color:var(--quiet); white-space:nowrap; }
 .folio-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:73px; padding:27px 0 30px; border-top:1px solid #ffffff0d; color:var(--quiet); font-size:12px; }
@@ -37,15 +35,13 @@
 .folio-dialog::backdrop { background:#0b0713aa; backdrop-filter:blur(10px); }
 .folio-dialog-scroll { max-height:88dvh; overflow:auto; overscroll-behavior:contain; position:relative; }
 .folio-close { position:sticky; float:right; top:17px; z-index:3; display:grid; place-items:center; width:44px; height:44px; margin:17px 17px -61px 0; border-radius:50%; background:#45384fbf; backdrop-filter:blur(15px); color:#ede0fa; font-size:28px; line-height:1; }
-.folio-detail-art { display:flex; align-items:center; justify-content:center; height:400px; padding:30px; background:#251e30; }
-.folio-detail-art img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border:1px solid #ffffff1a; border-radius:9px; box-shadow:0 15px 40px #0003; }
-.folio-detail-copy { padding:38px 52px 42px; }
+.folio-detail-copy { padding:26px 44px 30px; }
 .folio-detail-copy h2 { margin:12px 0 18px; font-size:36px; line-height:1.35; letter-spacing:-.04em; font-weight:500; }
 .folio-detail-copy>p[data-detail-description] { max-width:660px; color:#b6a5c7; font-size:15px; line-height:1.9; }
-.folio-detail-copy dl { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin:26px 0 0; padding-top:24px; border-top:1px solid var(--line); }
+.folio-detail-copy dl { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin:10px 0 0; padding-top:18px; border-top:1px solid var(--line); }
 .folio-detail-copy dt { margin-bottom:8px; font-size:12px; color:#8f7ca0; }
 .folio-detail-copy dd { margin:0; font-size:13px; line-height:1.8; color:#c7b8d3; }
-.folio-detail-links { display:flex; flex-wrap:wrap; gap:25px; margin-top:28px; font-size:12px; color:#d4b9ea; }
+.folio-detail-links { display:flex; flex-wrap:wrap; gap:25px; margin-top:10px; font-size:12px; color:#d4b9ea; }
 .folio-detail-links a { display:inline-flex; align-items:center; min-height:44px; }
 @media(hover:hover) and (pointer:fine) {
   .folio-row:hover .folio-copy strong { color:#fff; }
@@ -70,7 +66,7 @@
   .folio-external { padding-inline:2px; font-size:12px; gap:4px; }
   .folio-external i { display:none; }
   .folio-stage { height:424px; }
-  .folio-display { height:350px; padding:18px 16px; }
+  .folio-display { height:350px; }
   .folio-stage-foot { padding-inline:20px; }
   .folio-index-foot { font-size:11px; }
 }
@@ -102,7 +98,6 @@
   .folio-dialog { width:calc(100% - 20px); max-height:92dvh; border-radius:23px; }
   .folio-dialog-scroll { max-height:92dvh; }
   .folio-close { top:12px; margin:12px 12px -56px 0; }
-  .folio-detail-art { height:300px; padding:20px; }
   .folio-detail-copy { padding:27px 25px 30px; }
   .folio-detail-copy h2 { font-size:28px; }
   .folio-detail-copy dl { grid-template-columns:1fr; gap:18px; }

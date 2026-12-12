@@ -153,7 +153,7 @@
   
     <link rel="stylesheet" href="/css/aurora-pages.css?v=6d50a41810">
   
-    <link rel="stylesheet" href="/css/aurora-mobile.css?v=a6e93fb0e0">
+    <link rel="stylesheet" href="/css/aurora-mobile.css?v=5eb7652b26">
   
     <link rel="stylesheet" href="/css/journal-pages.css?v=ce392f450a">
   
@@ -161,6 +161,9 @@
   
 
 
+  
+    <link rel="stylesheet" href="/css/project-art.css?v=413fee64c9">
+  
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
@@ -219,7 +222,7 @@
   <input type="search" id="journal-query" autofocus placeholder="输入书名、标题或正文关键词">
   <p role="status"></p><div class="journal-results"></div>
 </dialog>
-<script defer src="/js/journal-search.js?v=9790478a80"></script>
+<script defer src="/js/journal-search.js?v=147cc04359"></script>
 
 
 
@@ -253,32 +256,13 @@
         </div>
       
     </div>
-    <div class="project-detail__visual project-detail__visual--landscape" data-float-card>
-<div class="project-visual project-visual--mint project-visual--landscape" style="--project-media-ratio: 16 / 9">
-  
-    <img src="/images/projects/progress/cover.png" alt="拾序 · Progress 项目封面" loading="lazy" data-project-image>
-  
-  <div class="project-placeholder project-placeholder--fallback" aria-hidden="true">
-    <div class="project-placeholder__topbar">
-      <span aria-hidden="true"></span>
-      <small>拾序 · Progress</small>
-      <i aria-hidden="true">•••</i>
-    </div>
-    <div class="project-placeholder__canvas project-placeholder__canvas--product">
-      
-        <div class="product-preview">
-          <aside class="product-preview__rail"><b>拾</b><i></i><i></i><i></i></aside>
-          <div class="product-preview__main">
-            <div class="product-preview__heading"><span><small>Web · 效率工具</small><strong>拾序 · Progress</strong></span><i>•••</i></div>
-            <div class="product-preview__metrics"><span><small>STATUS</small><strong>已上线</strong></span><span><small>MODULES</small><strong>05</strong></span></div>
-            <div class="product-preview__rows"><span><i>01</i><b>项目路线图</b><em></em></span><span><i>02</i><b>任务管理</b><em></em></span><span><i>03</i><b>Markdown 笔记</b><em></em></span></div>
-          </div>
-        </div>
-      
-    </div>
-  </div>
-</div>
-</div>
+    
+      <button type="button" class="product-art case-art" data-art="progress"
+              aria-label="查看拾序 · Progress完整截图" data-lightbox-image="/images/projects/progress/cover.png" data-lightbox-alt="拾序 · Progress 运行界面">
+        <span class="product-window"><img src="/images/projects/progress/cover.png" alt="拾序 · Progress 界面预览" fetchpriority="high" decoding="async"></span>
+        <svg class="art-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </button>
+    
   </header>
 
   <section class="case-summary" aria-label="项目摘要">
@@ -301,7 +285,7 @@
         <p class="section-label">05 / PRODUCT</p><h2>运行界面</h2>
         
           <div class="screenshot-grid screenshot-grid--single">
-            <button class="screenshot-button screenshot-button--landscape" style="--project-media-ratio: 16 / 9" type="button" data-lightbox-image="/images/projects/progress/cover.png" data-lightbox-alt="拾序 · Progress 截图 1" data-pressable><img src="/images/projects/progress/cover.png" alt="拾序 · Progress 截图 1" loading="lazy"></button>
+            <button class="screenshot-button screenshot-button--landscape" type="button" data-lightbox-image="/images/projects/progress/cover.png" data-lightbox-alt="拾序 · Progress 截图 1" data-pressable><img src="/images/projects/progress/cover.png" alt="拾序 · Progress 截图 1" loading="lazy"></button>
           </div>
         
       </section>
@@ -371,7 +355,8 @@
 <div class="portfolio-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="项目截图大图">
   <div class="portfolio-lightbox__surface" data-lightbox-surface>
     <button type="button" data-lightbox-close aria-label="关闭大图" data-pressable>×</button>
-    <img alt="">
+    <button type="button" data-lightbox-zoom aria-pressed="false">放大</button>
+    <div class="shot-scroll" tabindex="0" aria-label="滚动查看完整截图"><img alt=""></div>
   </div>
 </div>
 
@@ -434,9 +419,9 @@
 
   
   
-    <script src="/js/developer-portfolio.js?v=d0ebf27bbb"></script>
+    <script src="/js/developer-portfolio.js?v=3b3a5a1c4a"></script>
   
-    <script src="/js/aurora-pages.js?v=8edfbbdbc6"></script>
+    <script src="/js/aurora-pages.js?v=26ceae140f"></script>
   
 
 
