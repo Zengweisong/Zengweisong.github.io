@@ -2299,33 +2299,6 @@
   
   
   <entry>
-    <title>《深度学习的数学》读书笔记</title>
-    <link href="/reading/books/e93ddcb02f6eabe80611a6d4/"/>
-    <url>/reading/books/e93ddcb02f6eabe80611a6d4/</url>
-    
-    <content type="html"><![CDATA[<h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="3-4-神经网络的代价函数"><a href="#3-4-神经网络的代价函数" class="headerlink" title="3-4 神经网络的代价函数"></a>3-4 神经网络的代价函数</h3><blockquote><p>用于数据分析的数学模型是由参数确定的。在神经网络中，权重和偏置就是这样的参数。通过调整这些参数，使模型的输出符合实际的数据（在神经网络中就是学习数据），从而确定数学模型，这个过程在数学上称为最优化（2-12 节），在神经网络的世界中则称为学习（1-7 节）。</p></blockquote><blockquote><p>在数学中，用模型参数表示的总体误差的函数称为代价函数，此外也可以称为损失函数、目的函数、误差函数等。</p></blockquote>]]></content>
-    
-    
-    <categories>
-      
-      <category>读书笔记</category>
-      
-      <category>微信读书</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>读书笔记</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
     <title>《我们为什么要睡觉？》读书笔记</title>
     <link href="/reading/books/ebb440c7d9d8f9872366df95/"/>
     <url>/reading/books/ebb440c7d9d8f9872366df95/</url>
@@ -2358,6 +2331,33 @@
     <url>/reading/books/ed648a751f6940b3b59a28a9/</url>
     
     <content type="html"><![CDATA[<h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="第二章-奇特的一对：两个史蒂夫"><a href="#第二章-奇特的一对：两个史蒂夫" class="headerlink" title="第二章 奇特的一对：两个史蒂夫"></a>第二章 奇特的一对：两个史蒂夫</h3><blockquote><p>沃兹尼亚克就是个文雅的天才，他创造出一项很酷的发明，然后就算送给别人他也很高兴；而乔布斯会想出法子让这个发明方便易用，然后把它包装起来，推向市场，赚上一笔。</p></blockquote><h3 id="第四章-雅达利与印度：禅宗与游戏设计艺术"><a href="#第四章-雅达利与印度：禅宗与游戏设计艺术" class="headerlink" title="第四章 雅达利与印度：禅宗与游戏设计艺术"></a>第四章 雅达利与印度：禅宗与游戏设计艺术</h3><blockquote><p>如果你愿意跋山涉水去见一位导师的话，往往你的身边就会出现一位。</p></blockquote><h3 id="第八章-施乐和莉萨：图形用户界面"><a href="#第八章-施乐和莉萨：图形用户界面" class="headerlink" title="第八章 施乐和莉萨：图形用户界面"></a>第八章 施乐和莉萨：图形用户界面</h3><blockquote><p>工程师兰迪·威金顿（Randy Wigginton）总结道：“Apple Ⅲ有点儿像集体狂欢时怀上的孩子，事后大家都头疼得厉害，至于这个野孩子，人人都说不是自己的。”</p></blockquote><h3 id="第二十五章-非同凡想：iCEO乔布斯"><a href="#第二十五章-非同凡想：iCEO乔布斯" class="headerlink" title="第二十五章 非同凡想：iCEO乔布斯"></a>第二十五章 非同凡想：iCEO乔布斯</h3><blockquote><p>知道自己在说什么的人不需要PowerPoint。</p></blockquote>]]></content>
+    
+    
+    <categories>
+      
+      <category>读书笔记</category>
+      
+      <category>微信读书</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>读书笔记</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>《深度学习的数学》读书笔记</title>
+    <link href="/reading/books/e93ddcb02f6eabe80611a6d4/"/>
+    <url>/reading/books/e93ddcb02f6eabe80611a6d4/</url>
+    
+    <content type="html"><![CDATA[<h2 id="微信读书-·-2026-12-12"><a href="#微信读书-·-2026-12-12" class="headerlink" title="微信读书 · 2026-12-12"></a>微信读书 · 2026-12-12</h2><h3 id="3-4-神经网络的代价函数"><a href="#3-4-神经网络的代价函数" class="headerlink" title="3-4 神经网络的代价函数"></a>3-4 神经网络的代价函数</h3><blockquote><p>用于数据分析的数学模型是由参数确定的。在神经网络中，权重和偏置就是这样的参数。通过调整这些参数，使模型的输出符合实际的数据（在神经网络中就是学习数据），从而确定数学模型，这个过程在数学上称为最优化（2-12 节），在神经网络的世界中则称为学习（1-7 节）。</p></blockquote><blockquote><p>在数学中，用模型参数表示的总体误差的函数称为代价函数，此外也可以称为损失函数、目的函数、误差函数等。</p></blockquote>]]></content>
     
     
     <categories>
